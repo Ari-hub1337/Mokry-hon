@@ -230,6 +230,11 @@ textarea:focus { outline: 2px solid var(--wax); outline-offset: 1px; }
 .video video { width: 100%; height: 100%; object-fit: cover; }
 .video .ph { text-align: center; color: #d8c8a8; padding: 12px; }
 .video .ph small { display: block; font-size: 13px; color: #9c8a70; margin-top: 4px; }
+.script { margin: 8px 0 4px; } .script summary { cursor: pointer; color: var(--ink-soft); font-size: 17px; padding: 6px 0; } .script p { margin: 0 0 10px; padding-left: 12px; border-left: 3px solid var(--ink-soft); font-style: italic; }
+.dice { display: flex; justify-content: center; gap: 18px; margin: 14px 0 8px; } .dice svg { width: 76px; height: 76px; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+.dice svg:first-child { transform: rotate(-7deg); } .dice svg:last-child { transform: rotate(5deg); } .dice.roll svg { animation: dshake .16s linear infinite; }
+@keyframes dshake { 0% { transform: translate(-3px,2px) rotate(-14deg); } 50% { transform: translate(3px,-4px) rotate(12deg); } 100% { transform: translate(-3px,2px) rotate(-14deg); } }
+.dicemsg { text-align: center; min-height: 3em; margin: 4px 0; } .fineprint { font-size: 15px; color: var(--ink-soft); text-align: center; margin: 8px 0 0; }
 .subs { font-style: italic; border-left: 3px solid var(--ink-soft); padding-left: 12px; color: #3a2e24; }
 
 /* Aard */
@@ -475,70 +480,81 @@ const CONFIG = {
       answers: ["281", "281/66"],
       hints: ["Domy tu mívají dvě čísla. Menší platí pro ulici, větší je popisné.", "Hledejte druhou cedulku na stejném domě.", "Babčina frekvence je 281."],
       masterCode: "LESNIK38",
-      video: null,     // sem přijde video s babkou (soubor nahrajeme ke stránce)
-      subtitles: "Kdykoli se v Otravě udělala velká kalba, probudil se démon alkoholu. Loví opilce a saje jim krev, protože je v ní víc lihu než krve. A po téhle svatbě zase hladoví. Vím, co na něj platí. Ale nejdřív něco pro mě.",
-      phase2: { hid: "babka2",
-        task: "Babka chce protislužbu: natočte, jak jí zpíváte pijáckou píseň, a pošlete video do skupiny. Babka vám pošle zpátky jedno slovo. Zadejte ho sem.",
-        answers: ["otravar"],
-        hints: ["Slovo dostanete jako odpověď na své video.", "Je to jméno piva.", "Slovo je OTRAVAR."] },
-      lore: "„Otravar. Nic jiného na něj neplatí, žádný zaklínačský lektvar. Ale nejdřív zjistěte, kde se ta potvora schovává. Spávala ve sklepích pod starým zámkem,“ řekne babka a megaskop zhasne.",
+      videos: [null, null],   // 1. výzva ke kostkám, 2. prozrazení jedu (názvy souborů vedle stránky)
+      dice: { beat: 7, maxLosses: 4 },   // beat: kolik hodila babka ve videu na dvou kostkách; po maxLosses prohrách se štěstí obrátí
+      transcripts: [
+        ["Krev a popel... kdo to sem leze? Pach elixírů, mutace a zvětralýho piva... No jasně, vědmák!",
+         "Morová rána na tebe, že lezeš za starou bábou zrovna teď, když mi v palici ková parta opilejch trpaslíků!",
+         "Ale já vím, proč jsi tady, mutante. Cejtíš to ve vzduchu, co? Stejně jako ten tvůj medailon na krku. Na tuhle prokletou ves padla totiž zase pořádná pohroma. Nějaký dva blázni se tu rozhodli vzít a způsobili tím pořádnej bordel! Jak se v Otravě uspořádá svatební žranice a půlka kraje se zleje pod obraz, rozpoutá se peklo a probudí se ze svýho doupěte Kocoviník!",
+         "Je to prastarej, zákeřnej démon chlastu. V noci se plíží kolem svatebních stolů, saje opilcům promile přímo z krve a pak je pohodí kdovíkde s kovadlinou v hlavě, suchem na jazyku a žaludkem na vodě. A věř mi, vědmáku, na tuhle bestii tvoje slavný dryáky nezaberou. Na ni se musí tím nejodpornějším jedem, jakej kdy lidská ruka uvařila!",
+         "Teď dumáš, kde takový jed sehnat, viď? Kéž by tu jen byla stará babka, pamětnice slavnýho Cechu anonymních ožralů, kterým pod rukou prošlo kdejaké svinstvo.",
+         "Ale zadarmo ani kuře nehrabe! Třeští mi hlava a nic nezažene kocovinu líp než pořádná hra v kostky!",
+         "Pravidla jsou jednoduchý: vezmi kostky a házej. Ha! Teď se ukaž, mutante! Já hodila {beat}. Dokud nehodíš víc než já, neprozradím ti, kde jed hledat. Za každej prohranej hod si dáš panáka, aspoň mi ukážeš, že máš na démona dostatečně silný žaludek! A nešvindluj, vidím tě! Tak házej, ať se pobavím!"],
+        ["Aaah, no to je ono! Krev a popel, ten karban mi vlil novej život do žil! Hned je mi o něco líp, když vidím, jak se tu potíš u kostek a leješ do sebe jednoho panáka za druhým.",
+         "Kuráž i žaludek na démona tedy máš. A co víc, vyhrál jsi, mutante, a stará bába drží slovo: prozradím ti, kde ten jed pro Kocoviníka sehnat.",
+         "Nebude to sice ten úplně nejsilnější dryák na světě. Ten totiž vaří jen v mojí rodný vlasti, daleko na jihu, říkaj mu Starobrňácké mor! To by tu bestii položilo na lopatky, jen by plesklo.",
+         "V tomto zapadákově však mají jiný silný odvar, který na Kocoviníka dozajista zabere. Vědmáku, slyš a sežeň Otravar! Padej ho hledat rovnou do Otravarskýho pivovaru, naber si zásobu a chrstni to tý bestii přímo do chřtánu!",
+         "A teď už táhni, vědmáku, než si to rozmyslím a budu chtít odvetu!"]
+      ],
+      phase2: { hid: "babka2", hints: [] },
+      lore: "Megaskop zhasl. Teď víte, co na Kocoviníka platí: Otravar. Než ho ale půjdete shánět, medailon sebou cukne směrem ke starému zámku. Tam někde má ta potvora doupě.",
       next: { place: "{doupe}", key: "doupe", note: "Pokračujte ulicí Záhumenní přes most." },
-      bestiary: { label: "Původ", text: "Démon alkoholu. Probouzí ho velká kalba ve vsi Otrava. Naposledy svatba." } },
+      bestiary: { label: "Původ", text: "Kocoviník, prastarý démon chlastu. V Otravě ho probudí každá pořádná svatební žranice." } },
 
     { id: "doupe", type: "lair", title: "Vstup do doupěte", place: "{doupe}",
       travel: "Přicházíte k zavalenému vchodu do sklepení pod starým zámkem. Kameny jsou příliš těžké na ruce. Je čas na znamení Aard.",
       aardIntro: "Obtáhněte prstem runu znamení od jedničky po pětku, bez zvednutí prstu.",
-      mazeIntro: "Za kameny se táhne temná chodba a svítí vám jen pochodeň. Projděte ji až na konec. Písmena na stěnách prozradí, kam démon zamířil.",
+      mazeIntro: "Za kameny se táhne temná chodba a svítí vám jen pochodeň. Projděte ji až na konec. Písmena na stěnách prozradí, kam Kocoviník zamířil.",
       hints: ["Runu obtahujte pomalu, bod po bodu.", "V bludišti se vyplatí držet jedné stěny.", "Slovo z bludiště je {doupeSlovo}."],
       masterCode: "BAZILISEK51",
-      lore: "Doupě je prázdné. Zbyl v něm jen pach lihu a stěny popsané cizími vzpomínkami. Takhle ta potvora loví: nejdřív vypije krev a pak vzpomínky. Lidé tomu ráno říkají okno. Poslední stopa vede ke kostelu.",
+      lore: "Doupě je prázdné. Zbyl v něm jen pach lihu a stěny popsané cizími vzpomínkami. Takhle ta potvora loví: nejdřív vysaje promile přímo z krve a pak vypije vzpomínky. Lidé tomu ráno říkají okno. Poslední stopa vede ke kostelu.",
       next: { place: "{kostel}", key: "kostel", note: "Zhruba pět minut chůze." },
       bestiary: { label: "Doupě", text: "Sklepení pod starým zámkem. Vchod otevře jen znamení Aard." } },
 
     { id: "kostel", type: "memory", title: "První vzpomínka", place: "{kostel}",
-      travel: "Démon tu byl těsně před vámi. Slídí po vzpomínkách, které mají cenu, a tohle místo vám jich určitě pár schovává. Zachraňte svou vzpomínku dřív, než ji vypije.",
+      travel: "Kocoviník tu byl těsně před vámi. Slídí po vzpomínkách, které mají cenu, a tohle místo vám jich určitě pár schovává. Zachraňte svou vzpomínku dřív, než ji vypije.",
       prompts: [{ q: "Co se vám vybaví, když tu stojíte? Napište to spolu, stačí pár vět.", btn: "Zachránit vzpomínku" }],
       extra: "A vyfoťte se tu spolu. Tentokrát bez bojové pózy.",
       hints: [], masterCode: "STRYGA72",
-      lore: "Vzpomínka je v bezpečí, zapsaná inkoustem, který líh nerozpustí. Démon někde v dálce vztekle zařval. Je čas opatřit si zbraň.",
+      lore: "Vzpomínka je v bezpečí, zapsaná inkoustem, který líh nerozpustí. Kocoviník někde v dálce vztekle zařval. Je čas opatřit si zbraň.",
       next: { place: "Nejbližší obchod: prodejna Hruška u kostela", key: "obchod", note: "Poslouží ale kterýkoli obchod, kde mají pivo Ostravar." },
-      bestiary: { label: "Potrava", text: "Krev s lihem a vzpomínky. Po jeho návštěvě zbude jen okno." } },
+      bestiary: { label: "Potrava", text: "Promile přímo z krve a vzpomínky. Po jeho návštěvě zbude jen okno." } },
 
     { id: "lektvar", type: "lock", check: "abv", title: "Nejhorší pivo na světě", place: "{obchod}",
-      travel: "Žádný zaklínačský lektvar démona nepřemůže. Podle babky ho porazí jen nejhorší pivo na světě. A protože tady není Starobrno, musí stačit Otravar.",
+      travel: "Babčin nejsilnější dryák se vaří daleko na jihu, takže na Kocoviníka musí stačit Otravar. Do pivovaru kvůli němu nemusíte, tenhle jed vozí do každého krámu.",
       riddle: "V našem světě se Otravar prodává pod jménem Ostravar. Kupte jednu plechovku nebo láhev, na druhu nezáleží. Neotvírejte ji, budete ji potřebovat v boji.",
       task: "Ověřte, že máte pravý lektvar. Kolik procent alkoholu má? Číslo je na obalu.",
       answers: ["4,1"],
       hints: ["Číslo je drobným písmem u složení a je za ním „% obj.“", "Bývá mezi 4 a 7.", "Nemají Ostravar? Zkuste další obchod cestou. Když nepochodíte ani tam, kupte jiné špatné pivo a opište procenta z něj."],
       masterCode: "GHUL84",
       lore: "Lektvar je pravý. Je cítit přesně tak zle, jak babka slibovala.",
-      next: { place: "{poklad}", key: "poklad", note: "Démon tam čenichá po další vzpomínce." },
+      next: { place: "{poklad}", key: "poklad", note: "Kocoviník tam čenichá po další vzpomínce." },
       bestiary: { label: "Slabina", text: "Nejhorší pivo na světě. Žádný zaklínačský lektvar nezabírá." } },
 
     { id: "poklad", type: "memory", title: "Druhá vzpomínka", place: "{poklad}",
-      travel: "Démon to zkouší ještě jednou. Tentokrát jde po vzpomínce, kterou má každý z vás trochu jinak. Napište ji každý sám a toho druhého nenechte koukat.",
+      travel: "Kocoviník to zkouší ještě jednou. Tentokrát jde po vzpomínce, kterou má každý z vás trochu jinak. Napište ji každý sám a toho druhého nenechte koukat.",
       prompts: [
         { q: "Píše první z vás: která chvíle se ti s tímhle místem spojí jako první?", btn: "Schovat a předat telefon" },
         { q: "Teď píše druhý z vás. Předchozí odpověď je schovaná. Která chvíle se s tímhle místem jako první spojí tobě?", btn: "Odhalit obě vzpomínky" }],
       hints: [], masterCode: "VLKODLAK19",
-      lore: "Dvě vzpomínky, jeden příběh. Na tohle démon nemá. Stáhl se tam, kde se cítí silný: k nohám starého hutníka.",
+      lore: "Dvě vzpomínky, jeden příběh. Na tohle Kocoviník nemá. Stáhl se tam, kde se cítí silný: k nohám starého hutníka.",
       next: { place: "{socha}", key: "socha", note: "Tady proběhne závěrečný boj. Vezměte si s sebou Ostravar." },
       bestiary: { label: "Strach", text: "Nesnese vzpomínky, které patří dvěma lidem najednou." } },
 
     { id: "boj", type: "finale", title: "Boj", place: "{socha}",
-      travel: "S démonem se pustíte do lítého boje, ale démona alkoholu sami dobře znáte. Když vidí, že prohrává, vyzve vás ke své nejvražednější hře: ragecage. Netuší, že vyzývá ty pravé mistry.",
-      riddle: "Démon posedl sochu Hutníka. Stojí přímo před vámi.",
-      task: "Porazte démona: vyfoťte se, jak sochu Hutníka epicky likvidujete, a pošlete fotku do skupiny jako důkaz. Jen symbolicky, socha za nic nemůže. Zadavatel vám pošle zpět slovo moci.",
+      travel: "S Kocoviníkem se pustíte do lítého boje, ale démona chlastu sami dobře znáte. Když vidí, že prohrává, vyzve vás ke své nejvražednější hře: ragecage. Netuší, že vyzývá ty pravé mistry.",
+      riddle: "Kocoviník posedl sochu Hutníka. Stojí přímo před vámi.",
+      task: "Porazte Kocoviníka: vyfoťte se, jak sochu Hutníka epicky likvidujete, a pošlete fotku do skupiny jako důkaz. Jen symbolicky, socha za nic nemůže. Zadavatel vám pošle zpět slovo moci.",
       answers: ["rihnuti", "říhnutí"],
       hints: ["Slovo moci dostanete jako odpověď na svou fotku.", "Je to zvuk, kterým démon skončí.", "Slovo moci je ŘÍHNUTÍ."],
       masterCode: "HARPYJE46",
-      lore: "Partie končí stejně rychle, jako začala. Démon je uzavřen ve vaší kleci a klopí jeden kelímek za druhým. V nestřeženém okamžiku mu do kelímku vlijete Otravar. Dva přesné míčky a démon ho s vypoulenýma očima chlemtá. Zbledne, zrudne a noc protne nejmocnější říhnutí v dějinách. Démon se rozletí na kousíčky a rozplyne se v měsíčním světle. Na zemi zacinká víčko od Zelené. Jediné, co po něm zbylo.",
+      lore: "Partie končí stejně rychle, jako začala. Kocoviník je uzavřen ve vaší kleci a klopí jeden kelímek za druhým. V nestřeženém okamžiku mu do kelímku vlijete Otravar. Dva přesné míčky a démon ho s vypoulenýma očima chlemtá. Zbledne, zrudne a noc protne nejmocnější říhnutí v dějinách. Kocoviník se rozletí na kousíčky a rozplyne se v měsíčním světle. Na zemi zacinká víčko od Zelené. Jediné, co po něm zbylo.",
       bestiary: { label: "Trofej", text: "Víčko od Zelené. Zacinkalo a zmizelo v kanálu." } }
   ],
   ending: {
     title: "Zakázka splněna",
     text: "Otrava je zachráněna a štamgasti se mohou bez obav vracet domů. Hejtman Vojtěch vás čeká s odměnou: {odmena}.",
-    password: "Démon alkoholu je poražen",
+    password: "Kocoviník je poražen",
     passwordNote: "Řekněte hejtmanovi tohle heslo. Nic jiného předkládat nemusíte.",
     chestCode: null   // pokud bude truhla: např. "4271" se ukáže místo hesla
   }
@@ -553,7 +569,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const cur = s => (s.phase2 && state.mega) ? Object.assign({}, s, s.phase2) : s;
 const mapLink = k => GEO[k] ? `<a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${GEO[k].join(",")}">Otevřít trasu v mapách</a>` : "";
 const fill = s => String(s ?? "").replace(/\{(\w+)\}/g, (m, k) => PLACES[k] ?? m);
-const blank = () => ({ step: -1, solved: {}, hints: {}, nextHintAt: {}, demo: false, sound: false, startedAt: 0, finishedAt: 0, masterUsed: 0, fresh: null, senses: {}, evidence: [], aard: false, maze: null, trailSeen: [], sensesEnd: false, gateOk: {}, gatePenalty: 0, mega: false, memories: {} });
+const blank = () => ({ step: -1, solved: {}, hints: {}, nextHintAt: {}, demo: false, sound: false, startedAt: 0, finishedAt: 0, masterUsed: 0, fresh: null, senses: {}, evidence: [], aard: false, maze: null, trailSeen: [], sensesEnd: false, gateOk: {}, gatePenalty: 0, mega: false, dice: { losses: 0, last: null, won: false }, memories: {} });
 let state = blank();
 function load(saved) {
   if (saved && typeof saved.step === "number") return Object.assign(blank(), saved);
@@ -596,6 +612,7 @@ const SFX = (() => {
     play(name) { if (!api.enabled || !ctx()) return; const t = ac.currentTime + .01; (api[name] || (() => {}))(t); },
     force_play(name) { if (!ctx()) return; const t = ac.currentTime + .01; (api[name] || (() => {}))(t); },
     ping(t) { tone(1480, t, .07, .09); tone(2220, t + .005, .05, .04); burst(t, .02, .06, "highpass", 6000, 5000); },
+    dice(t) { burst(t, .03, .3, "bandpass", 1700 + Math.random() * 1200, 900, 3); tone(240 + Math.random() * 120, t, .03, .1, "triangle"); },
     paper(t) { burst(t, .22, .25, "bandpass", 3200, 1800, .8); burst(t + .12, .16, .15, "bandpass", 2400, 1400, .8); },
     seal(t) { burst(t, .05, .6, "highpass", 3000, 2000); tone(160, t, .12, .3, "triangle"); burst(t + .06, .2, .2, "bandpass", 1500, 600); },
     medallion(t) {
@@ -832,7 +849,7 @@ function renderStage(s) {
   if (s.type === "memory") special = memoryHTML(s, solved);
   if (s.id === "babka") special = babkaHTML(s);
   if (s.id === "zakazka") special = contractHTML();
-  const c = cur(s), showLock = s.type !== "lair" && s.type !== "evidence" && s.type !== "memory";
+  const c = cur(s), showLock = s.type !== "lair" && s.type !== "evidence" && s.type !== "memory" && !(s.dice && state.mega);
   $("#screen").innerHTML = `
     <article class="notice ${state.step % 2 ? "tilt" : ""}" id="card">
       <div class="headrow"><p class="kicker">Stopa ${s.numeral}</p></div>
@@ -849,7 +866,7 @@ function renderStage(s) {
       ${solved ? "" : `<div class="block">${helpHTML(c)}</div>`}
       ${solved ? `
       <div class="lore">
-        <div class="headrow"><h3>${s.type === "finale" ? "Démon padl" : "Stopa odemčena"}</h3></div>
+        <div class="headrow"><h3>${s.type === "finale" ? "Kocoviník padl" : "Stopa odemčena"}</h3></div>
         <p style="margin:0" class="${freshLore ? "ink" : ""}">${s.lore}</p>
       </div>
       ${s.next ? `<div class="nextstop"><b>Dál jděte sem</b><span class="where">${fill(s.next.place)}</span>${s.next.note ? `<span class="nt">${fill(s.next.note)}</span>` : ""}${s.next.key ? mapLink(s.next.key) : ""}</div>` : ""}
@@ -860,6 +877,7 @@ function renderStage(s) {
   if (!solved && s.type !== "senses") wireMedal(s); else if (solved) stopGeo();
   if (s.type === "senses" && !solved) wireSenses(s);
   if (s.type === "memory" && !solved) wireMemory(s);
+  if (s.dice && state.mega) wireBabka(s, solved);
   if (s.type === "evidence") wireEvidence(s);
   if (s.type === "lair" && !solved) wireLair(s);
 
@@ -878,7 +896,7 @@ function renderStage(s) {
     if (!v) { setMsg("Nejdřív napište odpověď.", true); return; }
     const abv = parseFloat((raw.replace(",", ".").match(/\d+(\.\d+)?/) || [])[0]);
     if (s.check === "abv" ? abv >= 3.5 && abv <= 7.5 : c.answers.some(a => norm(fill(a)) === v)) pass();
-    else { setMsg(s.type === "finale" ? "Démon se jen zasmál a krkl. Tohle slovo moci to není." : "Medailon mlčí. Tohle není ono, zkuste to znovu.", true); SFX.play("wrong"); buzz(120); }
+    else { setMsg(s.type === "finale" ? "Kocoviník se jen zasmál a krkl. Tohle slovo moci to není." : "Medailon mlčí. Tohle není ono, zkuste to znovu.", true); SFX.play("wrong"); buzz(120); }
   });
   $("#masterForm").addEventListener("submit", e => {
     e.preventDefault();
@@ -1212,14 +1230,43 @@ function wireEvidence(s) {
 /* ---- IV. Babka ---- */
 function babkaHTML(s) {
   if (!state.mega && !state.solved[s.id]) return `<div class="video mega"><div class="ph">Megaskop jen šumí<small>Chybí správná frekvence</small></div></div>`;
-  return `<div class="video" id="video">${s.video ? `<video src="${s.video}" controls playsinline preload="metadata"></video>`
-    : `<div class="ph">Sem přijde video s babkou</div>`}</div>
-    <p class="subs">„${s.subtitles}“</p>`;
+  const solved = !!state.solved[s.id], n = solved ? 1 : 0, src = s.videos[n];
+  return `<div class="video" id="video">${src ? `<video src="${src}" controls playsinline preload="metadata"></video>`
+    : `<div class="ph">Sem přijde ${n + 1}. video s babkou</div>`}</div>
+    <details class="script"><summary>Špatně slyšíte? Přečtěte si, co babka říká</summary>${s.transcripts[n].map(t => `<p>${t.replace("{beat}", s.dice.beat)}</p>`).join("")}</details>
+    ${solved ? "" : `<div class="block dicebox"><h3>Kostky s babkou</h3>
+      <p>Babka hodila <b>${s.dice.beat}</b>. Hoďte dvěma kostkami víc.</p>
+      <div class="dice" id="dice">${(state.dice.last || [1, 1]).map(dieSVG).join("")}</div>
+      <p class="dicemsg" id="diceMsg" aria-live="polite">${state.dice.won ? "Vyhráli jste!" : state.dice.losses ? diceLost(state.dice.last) : ""}</p>
+      <button type="button" class="btn wide" id="diceBtn">${state.dice.won ? "Vyslechnout babku" : "Hodit kostkami"}</button>
+      <p class="fineprint">Za prohraný hod panák. Hlt čehokoli jiného platí taky.</p></div>`}`;
 }
+const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+const dieSVG = n => `<svg viewBox="0 0 60 60" role="img" aria-label="Kostka: ${n}"><rect x="3" y="3" width="54" height="54" rx="9" fill="#e9dcbc" stroke="#3b2d22" stroke-width="2.5"/>${PIPS[n].map(k => `<circle cx="${15 + k % 3 * 15}" cy="${15 + Math.floor(k / 3) * 15}" r="5" fill="#8f1d1d"/>`).join("")}</svg>`;
+const diceLost = d => { const t = d[0] + d[1]; return `Máte ${t}. Babka se chechtá, tohle nestačí. Panáka a znovu!`; };
+function wireBabka(s, solved) {
+  const v = $("#video video"); if (v) { v.addEventListener("play", () => SFX.ambience(false)); ["pause", "ended"].forEach(e => v.addEventListener(e, () => SFX.ambience(!!state.sound))); }
+  if (solved) return;
+  const btn = $("#diceBtn"), box = $("#dice"), msg = $("#diceMsg"), r6 = () => 1 + Math.floor(Math.random() * 6);
+  btn.addEventListener("click", async () => {
+    if (state.dice.won) { finishBabka(s); return; }
+    btn.disabled = true; msg.textContent = ""; box.classList.add("roll");
+    if (v) v.pause();
+    for (let i = 0; i < (reduced ? 1 : 9); i++) { box.innerHTML = [r6(), r6()].map(dieSVG).join(""); SFX.play("dice"); await wait(60 + i * 14); }
+    let d = [r6(), r6()];
+    if (state.dice.losses >= s.dice.maxLosses) while (d[0] + d[1] <= Math.min(s.dice.beat, 11)) d = [r6(), r6()];
+    box.classList.remove("roll"); box.innerHTML = d.map(dieSVG).join(""); state.dice.last = d;
+    if (d[0] + d[1] > s.dice.beat) {
+      state.dice.won = true; save(); SFX.play("seal"); buzz([60, 40, 120]);
+      msg.textContent = `Máte ${d[0] + d[1]}. Vyhráli jste! Babka drží slovo.`; btn.textContent = "Vyslechnout babku"; btn.disabled = false; btn.focus({ preventScroll: true });
+    } else { state.dice.losses += 1; save(); SFX.play("wrong"); buzz(120); msg.textContent = diceLost(d); btn.disabled = false; }
+  });
+}
+async function finishBabka(s) { await solve(s); showVideo(); }
+function showVideo() { const v = $("#video"); if (v) v.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); }
 function openMega(s) {
   state.mega = true; state.gateOk[s.id] = true; save();
-  SFX.play("medallion"); buzz([60, 40, 120]); shake(); vignette(); renderStage(s);
-  const v = $("#video"); if (v) v.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  SFX.play("medallion"); buzz([60, 40, 120]); shake(); vignette(); renderStage(s); showVideo();
 }
 
 /* ---- Vzpomínky: kostel a Poklad. Zůstávají jen v telefonu hráčů. ---- */
@@ -1235,7 +1282,7 @@ function memoryHTML(s, solved) {
 function wireMemory(s) {
   $("#memForm").addEventListener("submit", e => {
     e.preventDefault(); const t = $("#mem").value.trim();
-    if (t.length < 3) { $("#memMsg").textContent = "Démon se šklebí. Napište aspoň pár slov."; return; }
+    if (t.length < 3) { $("#memMsg").textContent = "Kocoviník se šklebí. Napište aspoň pár slov."; return; }
     const got = (state.memories[s.id] || []).concat(t); state.memories[s.id] = got; save();
     if (got.length >= s.prompts.length) solve(s);
     else { SFX.play("paper"); renderStage(s); $("#mem").focus(); }
@@ -1545,7 +1592,7 @@ function renderEnding() {
         <div class="stat"><b>${h}</b><span>Nápověd</span></div>
         <div class="stat"><b style="font-size:19px">${rank()}</b><span>Pověst</span></div>
       </div>
-      ${Object.values(state.memories).some(m => m.length) ? `<div class="block"><h3>Vzpomínky, které démon nevypil</h3><div class="mems">${STEPS.filter(s => (state.memories[s.id] || []).length).map(s => state.memories[s.id].map(t => `<p>„${esc(t)}“</p>`).join("")).join("")}</div></div>` : ""}
+      ${Object.values(state.memories).some(m => m.length) ? `<div class="block"><h3>Vzpomínky, které Kocoviník nevypil</h3><div class="mems">${STEPS.filter(s => (state.memories[s.id] || []).length).map(s => state.memories[s.id].map(t => `<p>„${esc(t)}“</p>`).join("")).join("")}</div></div>` : ""}
       <div class="block">${e.chestCode ? `<h3>Kód k truhle s odměnou</h3><p class="password">${e.chestCode}</p>` :
         `<h3>Heslo pro hejtmana</h3><p class="password">„${e.password}“</p><p style="color:var(--ink-soft);margin:6px 0 0">${e.passwordNote}</p>`}</div>
     </article>`;
