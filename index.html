@@ -230,6 +230,7 @@ textarea:focus { outline: 2px solid var(--wax); outline-offset: 1px; }
 .video video { width: 100%; height: 100%; object-fit: cover; }
 .video .ph { text-align: center; color: #d8c8a8; padding: 12px; }
 .video .ph small { display: block; font-size: 13px; color: #9c8a70; margin-top: 4px; }
+.video.tall { aspect-ratio: 9 / 16; max-height: 78vh; width: auto; max-width: 100%; margin: 10px auto; border-color: #6d5a8c; box-shadow: 0 0 22px rgba(126, 92, 190, .55); } .video.tall video { object-fit: contain; }
 .script { margin: 8px 0 4px; } .script summary { cursor: pointer; color: var(--ink-soft); font-size: 17px; padding: 6px 0; } .script p { margin: 0 0 10px; padding-left: 12px; border-left: 3px solid var(--ink-soft); font-style: italic; }
 .dice { display: flex; justify-content: center; gap: 18px; margin: 14px 0 8px; } .dice svg { width: 76px; height: 76px; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
 .dice svg:first-child { transform: rotate(-7deg); } .dice svg:last-child { transform: rotate(5deg); } .dice.roll svg { animation: dshake .16s linear infinite; }
@@ -480,20 +481,20 @@ const CONFIG = {
       answers: ["281", "281/66"],
       hints: ["Domy tu mívají dvě čísla. Menší platí pro ulici, větší je popisné.", "Hledejte druhou cedulku na stejném domě.", "Babčina frekvence je 281."],
       masterCode: "LESNIK38",
-      videos: [null, null],   // 1. výzva ke kostkám, 2. prozrazení jedu (názvy souborů vedle stránky)
+      videos: ["babka-1", "babka-2"],   // 1. výzva ke kostkám, 2. prozrazení jedu: vedle stránky leží .mp4, .vtt (titulky) a .jpg (náhled)
       dice: { beat: 7, maxLosses: 4 },   // beat: kolik hodila babka ve videu na dvou kostkách; po maxLosses prohrách se štěstí obrátí
       transcripts: [
-        ["Krev a popel... kdo to sem leze? Pach elixírů, mutace a zvětralýho piva... No jasně, vědmák!",
-         "Morová rána na tebe, že lezeš za starou bábou zrovna teď, když mi v palici ková parta opilejch trpaslíků!",
-         "Ale já vím, proč jsi tady, mutante. Cejtíš to ve vzduchu, co? Stejně jako ten tvůj medailon na krku. Na tuhle prokletou ves padla totiž zase pořádná pohroma. Nějaký dva blázni se tu rozhodli vzít a způsobili tím pořádnej bordel! Jak se v Otravě uspořádá svatební žranice a půlka kraje se zleje pod obraz, rozpoutá se peklo a probudí se ze svýho doupěte Kocoviník!",
-         "Je to prastarej, zákeřnej démon chlastu. V noci se plíží kolem svatebních stolů, saje opilcům promile přímo z krve a pak je pohodí kdovíkde s kovadlinou v hlavě, suchem na jazyku a žaludkem na vodě. A věř mi, vědmáku, na tuhle bestii tvoje slavný dryáky nezaberou. Na ni se musí tím nejodpornějším jedem, jakej kdy lidská ruka uvařila!",
-         "Teď dumáš, kde takový jed sehnat, viď? Kéž by tu jen byla stará babka, pamětnice slavnýho Cechu anonymních ožralů, kterým pod rukou prošlo kdejaké svinstvo.",
-         "Ale zadarmo ani kuře nehrabe! Třeští mi hlava a nic nezažene kocovinu líp než pořádná hra v kostky!",
-         "Pravidla jsou jednoduchý: vezmi kostky a házej. Ha! Teď se ukaž, mutante! Já hodila {beat}. Dokud nehodíš víc než já, neprozradím ti, kde jed hledat. Za každej prohranej hod si dáš panáka, aspoň mi ukážeš, že máš na démona dostatečně silný žaludek! A nešvindluj, vidím tě! Tak házej, ať se pobavím!"],
-        ["Aaah, no to je ono! Krev a popel, ten karban mi vlil novej život do žil! Hned je mi o něco líp, když vidím, jak se tu potíš u kostek a leješ do sebe jednoho panáka za druhým.",
-         "Kuráž i žaludek na démona tedy máš. A co víc, vyhrál jsi, mutante, a stará bába drží slovo: prozradím ti, kde ten jed pro Kocoviníka sehnat.",
-         "Nebude to sice ten úplně nejsilnější dryák na světě. Ten totiž vaří jen v mojí rodný vlasti, daleko na jihu, říkaj mu Starobrňácké mor! To by tu bestii položilo na lopatky, jen by plesklo.",
-         "V tomto zapadákově však mají jiný silný odvar, který na Kocoviníka dozajista zabere. Vědmáku, slyš a sežeň Otravar! Padej ho hledat rovnou do Otravarskýho pivovaru, naber si zásobu a chrstni to tý bestii přímo do chřtánu!",
+        ["Krev a popel, kdo to sem leze? Pach elixíru, mutace a zvětralýho piva. No jasně, vědmák! Morovou ránu na tebe, že lezeš za starou bábou, když mi v hlavě drnčí parta opilejch trpaslíků.",
+         "Ale já vím, proč jsi tady, mutante. Cejtíš to ve vzduchu, co? Stejně jako ten tvůj medailon na krku. Na naši prokletou ves padla další pohroma. Nějací blázni se tu rozhodli vzít a způsobili tím pořádnej bordel.",
+         "Jakmile totiž v Otravě započne svatební žranice a půlka kraje se zleje pod obraz, rozpoutá se tím peklo a ze svého doupěte vystoupá Kocoviník. Je to prastarej, zákeřnej démon chlastu.",
+         "V noci se plíží kolem svatebních stolů a saje opilcům promile přímo z krve. Pak je pohodí kdovíkde s kovadlinou v hlavě, suchem na jazyku a žaludkem na vodě. A věř mi, vědmáku, ty tvoje dryáky na něho nezaberou. Na něj se musí s tím nejodpornějším jedem, jaký kdy lidská ruka vytvořila.",
+         "A teď dumáš nad tím, kde asi takový jed hledat. Kéž by tu byla babka, která pamatuje Cech anonymních ožralců, kterým pod rukou prošlo kdejaké svinstvo.",
+         "Ale ani kuře zadarmo nehrabe! Třeští mi hlava a na kocovinu mi nejlépe pomůže pořádná hra v kostky. Ó, chlast a karban! To mi dodá ten pořádný, slastný ajfr.",
+         "Pravidla jsou jednoduchá. Vezmi kostky a házej! Ha! Tak tu máš, mutante. Já hodila sedm. Ale pozor, dokud nehodíš víc než já, neprozradím ti, kde jed hledat. A za každej prohranej hod si budeš muset dát pořádnýho loka ohnivý vody. Jen ať vidím, že máš na boj s démonem silný žaludek. A pozor, nešvindluj! Vidím tě. Tak házej, ať se pobavím!"],
+        ["Á, tak to je ono! Pořádný karban mi vlil nový život do žil. Hned je mi líp, když vidím, jak se tu potíš u kostek a leješ do sebe jednu ohnivou vodu za druhou.",
+         "Jo, žaludek i kuráž na démona máš. A co víc, vyhrál jsi, mutante. A stará bába drží slovo. Prozradím ti, kde ten jed sehnat.",
+         "Nebude to sice ten nejsilnější dryák na světě. Ten se totiž vaří pouze v mém rodném kraji daleko na jihu. Říkají mu Starobrňácké mor! Ten by toho démona položil, jen by plesklo.",
+         "Ale v tomto zapadákově mají jiný silný odvar, který Kocoviníka dozajista položí. Vědmáku, slyš a sežeň Otravar! Padej ho hledat do nejbližšího otravarskýho pivovaru. Naber si plnou zásobu a pak to chrstni té bestii do chřtánu!",
          "A teď už táhni, vědmáku, než si to rozmyslím a budu chtít odvetu!"]
       ],
       phase2: { hid: "babka2", hints: [] },
@@ -1231,21 +1232,22 @@ function wireEvidence(s) {
 function babkaHTML(s) {
   if (!state.mega && !state.solved[s.id]) return `<div class="video mega"><div class="ph">Megaskop jen šumí<small>Chybí správná frekvence</small></div></div>`;
   const solved = !!state.solved[s.id], n = solved ? 1 : 0, src = s.videos[n];
-  return `<div class="video" id="video">${src ? `<video src="${src}" controls playsinline preload="metadata"></video>`
+  return `<div class="video ${src ? "tall" : ""}" id="video">${src ? `<video src="${src}.mp4" poster="${src}.jpg" controls playsinline preload="metadata"><track kind="subtitles" srclang="cs" label="Čeština" src="${src}.vtt" default></video>`
     : `<div class="ph">Sem přijde ${n + 1}. video s babkou</div>`}</div>
-    <details class="script"><summary>Špatně slyšíte? Přečtěte si, co babka říká</summary>${s.transcripts[n].map(t => `<p>${t.replace("{beat}", s.dice.beat)}</p>`).join("")}</details>
+    <details class="script"><summary>Špatně slyšíte? Přečtěte si, co babka říká</summary>${s.transcripts[n].map(t => `<p>${t}</p>`).join("")}</details>
     ${solved ? "" : `<div class="block dicebox"><h3>Kostky s babkou</h3>
       <p>Babka hodila <b>${s.dice.beat}</b>. Hoďte dvěma kostkami víc.</p>
       <div class="dice" id="dice">${(state.dice.last || [1, 1]).map(dieSVG).join("")}</div>
       <p class="dicemsg" id="diceMsg" aria-live="polite">${state.dice.won ? "Vyhráli jste!" : state.dice.losses ? diceLost(state.dice.last) : ""}</p>
       <button type="button" class="btn wide" id="diceBtn">${state.dice.won ? "Vyslechnout babku" : "Hodit kostkami"}</button>
-      <p class="fineprint">Za prohraný hod panák. Hlt čehokoli jiného platí taky.</p></div>`}`;
+      <p class="fineprint">Za prohraný hod pořádný lok ohnivé vody. Nealko babka taky uzná.</p></div>`}`;
 }
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 const dieSVG = n => `<svg viewBox="0 0 60 60" role="img" aria-label="Kostka: ${n}"><rect x="3" y="3" width="54" height="54" rx="9" fill="#e9dcbc" stroke="#3b2d22" stroke-width="2.5"/>${PIPS[n].map(k => `<circle cx="${15 + k % 3 * 15}" cy="${15 + Math.floor(k / 3) * 15}" r="5" fill="#8f1d1d"/>`).join("")}</svg>`;
-const diceLost = d => { const t = d[0] + d[1]; return `Máte ${t}. Babka se chechtá, tohle nestačí. Panáka a znovu!`; };
+const diceLost = d => { const t = d[0] + d[1]; return `Máte ${t}. Babka se chechtá, tohle nestačí. Lok ohnivé vody a znovu!`; };
 function wireBabka(s, solved) {
-  const v = $("#video video"); if (v) { v.addEventListener("play", () => SFX.ambience(false)); ["pause", "ended"].forEach(e => v.addEventListener(e, () => SFX.ambience(!!state.sound))); }
+  const v = $("#video video"); if (v) { v.addEventListener("play", () => SFX.ambience(false)); ["pause", "ended"].forEach(e => v.addEventListener(e, () => { const c = $("#video video"); if (!c || c.paused || c.ended) SFX.ambience(!!state.sound); }));
+    v.addEventListener("error", () => { $("#video").insertAdjacentHTML("afterend", '<p class="fineprint">Video se nenačetlo. Zkuste obnovit stránku, nebo si přečtěte, co babka říká.</p>'); }, { once: true }); }
   if (solved) return;
   const btn = $("#diceBtn"), box = $("#dice"), msg = $("#diceMsg"), r6 = () => 1 + Math.floor(Math.random() * 6);
   btn.addEventListener("click", async () => {
@@ -1263,7 +1265,11 @@ function wireBabka(s, solved) {
   });
 }
 async function finishBabka(s) { await solve(s); showVideo(); }
-function showVideo() { const v = $("#video"); if (v) v.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); }
+function showVideo() {
+  const v = $("#video"); if (!v) return;
+  v.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  const m = v.querySelector("video"), p = m && m.play(); if (p && p.catch) p.catch(() => {});   // když prohlížeč nedovolí samospuštění, zůstane tlačítko přehrát
+}
 function openMega(s) {
   state.mega = true; state.gateOk[s.id] = true; save();
   SFX.play("medallion"); buzz([60, 40, 120]); shake(); vignette(); renderStage(s); showVideo();
