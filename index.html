@@ -46,6 +46,7 @@ body {
 
 .demo { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between;
   padding: 10px 16px; background: #0b0d0c; border-bottom: 1px solid #2c332f; font-size: 14px; color: #9aa39d; }
+.demo[hidden] { display: none; }
 .demo strong { color: var(--silver); font-family: var(--font-label); letter-spacing: .04em; }
 .demo .ctrls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .demo label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
@@ -54,8 +55,8 @@ body {
 .demo button:hover, .chip:hover { border-color: var(--silver); }
 .chip[aria-pressed="true"] { border-color: var(--silver); background: #222a26; }
 
-.wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 30px; }
-header.top { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; }
+.wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+header.top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: center; }
 .medallion { width: 66px; height: 66px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); cursor: pointer; }
 .medallion.shake { animation: shake .9s ease-in-out; }
 .medallion.quiver { animation: quiver .25s linear 6; }
@@ -88,7 +89,7 @@ header.top { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; alig
 .top .sub { font-family: var(--font-label); font-size: 14px; letter-spacing: .08em; color: #8f9893; margin-top: 6px; display: flex; gap: 12px; flex-wrap: wrap; }
 .top .sub .clock { font-variant-numeric: tabular-nums; color: var(--silver); }
 .pips { display: flex; gap: 5px; margin-top: 8px; }
-.pip { width: 22px; height: 6px; border-radius: 1px; background: #343c38; }
+.pip { width: 18px; height: 6px; border-radius: 1px; background: #343c38; }
 .pip.done { background: var(--silver); } .pip.now { background: var(--wax); }
 .toolbar { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 
@@ -130,9 +131,9 @@ details.copy { margin: 6px 0 12px; } details.copy summary { cursor: pointer; col
 .wax.broken .r { transform: translate(10px, 8px) rotate(22deg); opacity: 0; }
 .wax.broken svg { opacity: 0; }
 
-form.lock { display: grid; gap: 8px; margin-top: 10px; }
+form.lock { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
 .row { display: flex; gap: 8px; }
-input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 19px; color: var(--ink); background: rgba(255,255,255,.45);
+input[type=text] { flex: 1; min-width: 0; width: 100%; font: inherit; font-size: 19px; color: var(--ink); background: rgba(255,255,255,.45);
   border: 1px solid var(--parchment-edge); border-bottom: 2px solid var(--ink-soft); padding: 9px 12px; border-radius: 0; }
 input[type=text]:focus { outline: 2px solid var(--wax); outline-offset: 1px; }
 .btn { font-family: var(--font-label); font-size: 16px; letter-spacing: .06em; font-weight: 700; background: var(--wax); color: #f3e7d0; border: 0; padding: 10px 16px; cursor: pointer; box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
@@ -155,6 +156,15 @@ details.master { margin-top: 12px; font-size: 16px; } details.master summary { c
 .ink { animation: ink 1.8s ease-out both; }
 @keyframes ink { from { clip-path: inset(0 100% 0 0); opacity: .2; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 .hidden { display: none !important; }
+.nextstop { margin-top: 16px; padding: 14px 16px; background: #2b2118; color: #f0e4c8; display: grid; gap: 4px; }
+.nextstop b { font-family: var(--font-label); font-size: 14px; letter-spacing: .1em; color: #ffb26b; }
+.nextstop .where { font-family: var(--font-display); font-size: 27px; line-height: 1.12; text-wrap: balance; }
+.nextstop .nt { font-size: 17px; color: #d9caa9; }
+.maplink { justify-self: start; margin-top: 6px; padding: 8px 14px; border: 1px solid #ffb26b; color: #ffd9b0; text-decoration: none; font-size: 16px; }
+.maplink:focus-visible { outline: 2px solid var(--silver); outline-offset: 2px; }
+textarea { width: 100%; font: inherit; font-size: 18px; color: var(--ink); background: rgba(255,255,255,.45); border: 1px solid var(--parchment-edge); border-bottom: 2px solid var(--ink-soft); padding: 9px 12px; resize: vertical; }
+textarea:focus { outline: 2px solid var(--wax); outline-offset: 1px; }
+.mems { display: grid; gap: 8px; margin: 10px 0; } .notice .mems p { margin: 0; padding-left: 12px; border-left: 3px solid var(--moss); font-style: italic; overflow-wrap: anywhere; }
 
 /* Zaklínačské smysly */
 .smap { position: relative; aspect-ratio: 4 / 3; border: 1px solid #a8916a; background: #d8c59e; overflow: hidden; margin: 6px 0 12px;
@@ -289,8 +299,8 @@ details.master { margin-top: 12px; font-size: 16px; } details.master summary { c
 <div id="senses" aria-hidden="true"></div>
 <div id="flash" aria-hidden="true"></div>
 
-<div class="demo" role="region" aria-label="Ovládání ukázky">
-  <span><strong>Ukázka pro organizátory.</strong> Místa a odpovědi jsou zatím zástupné.</span>
+<div class="demo" id="orgBar" role="region" aria-label="Ovládání pro organizátory" hidden>
+  <span><strong>Režim pro organizátory.</strong> Hráči tuhle lištu ani odpovědi neuvidí.</span>
   <span class="ctrls">
     <label for="demoToggle"><input type="checkbox" id="demoToggle"> Ukazovat odpovědi</label>
     <button type="button" id="resetBtn">Začít znovu</button>
@@ -351,47 +361,47 @@ details.master { margin-top: 12px; font-size: 16px; } details.master summary { c
     <ol id="journal"></ol>
   </section>
 
-  <p class="foot">Prototyp. Postup se ukládá v tomto prohlížeči. Zvuky jsou generované přímo ve stránce.</p>
+  <p class="foot">Postup se ukládá v tomto prohlížeči. Zvuky jsou generované přímo ve stránce.</p>
 </main>
 
 <script>
 /* ======================================================================
-   MÍSTA: doplní je ten, kdo zná Ostravu. Do příběhu se dosadí samy.
+   MÍSTA: názvy se do příběhu dosadí samy ({klíč}).
    ====================================================================== */
 const PLACES = {
-  hospoda:   "‹název hospody›",
-  hospodaSifra: "HOSPODA",          // písmena, která se v textu zakázky obtáhnou inkoustem (jen A–Z, bez mezer)
-  cedule:    "‹cedule nebo nápis na cestě k místu činu›",
-  mistoCinu: "‹místo činu›",
-  babka:     "‹místo, kde sedává babka›",
-  babkaOtazka: "‹co na tom místě zjistí›",
-  pivovar:   "Pivovar Ostravar",
-  plechovka: "‹údaj z plechovky Ostravaru, např. stupňovitost›",
-  doupe:     "‹vstup do doupěte›",
-  doupeSlovo: "SOCHA",              // slovo, které hráči posbírají v bludišti (jen písmena A–Z)
-  socha:     "‹socha›",
-  odmena:    "Alterna v Brně"
+  hospoda:      "Porubská Myslivna, V Zahradách 2180/210",
+  hospodaSifra: "MYSLIVNA",         // písmena obtažená v zakázce inkoustem (jen A-Z, bez mezer)
+  mistoCinu:    "Porubský bludný balvan, Vřesinská ulice",
+  babka:        "Záhumenní 66",
+  obchod:       "kterýkoli obchod s pivem",
+  doupe:        "Porubský zámek, nábřeží Svazu protifašistických bojovníků 60",
+  doupeSlovo:   "KOSTEL",           // slovo, které hráči posbírají v bludišti (jen písmena A-Z)
+  kostel:       "Kostel svatého Mikuláše",
+  poklad:       "Dům kultury Poklad, Matěje Kopeckého 675/21",
+  socha:        "Socha Hutníka, Alšovo náměstí u Hlavní třídy",
+  odmena:       "Alterna v Brně"
 };
 
 /* ======================================================================
-   SOUŘADNICE MÍST pro medailon a mapu: [zeměpisná šířka, délka],
-   např. z Mapy.cz (pravý klik na místo → souřadnice). null = zatím neznámé.
+   SOUŘADNICE MÍST pro medailon, mapu a odkazy: [zeměpisná šířka, délka]
    ====================================================================== */
 const GEO = {
-  hospoda:   null,   // např. [49.8355, 18.2925]
-  mistoCinu: null,
-  babka:     null,
-  pivovar:   null,
-  doupe:     null,
-  socha:     null
+  hospoda:   [49.83120, 18.14999],
+  mistoCinu: [49.82261, 18.15306],
+  babka:     [49.82090, 18.16743],
+  doupe:     [49.82261, 18.17052],
+  kostel:    [49.82416, 18.16666],
+  obchod:    [49.82457, 18.16729],  // Hruška u kostela, jen jako tip
+  poklad:    [49.82710, 18.16721],
+  socha:     [49.82932, 18.16858]
 };
-/* Kam medailon vede během jednotlivých stanovišť */
-/* Trasa stopy od hospody k místu činu pro zaklínačské smysly: body [šířka, délka] po cestě (stačí 5–15 bodů). null = ukázková stopa. */
-const TRAIL = null;
-/* Měkký zámek polohou: úkol se odemkne až v okruhu místa. Bez souřadnic je zámek vypnutý. */
-const GATE = { mistocinu: "babka", doupe: "doupe", boj: "socha" };
+/* Stopa pro zaklínačské smysly: z Myslivny přes Na Návsi k bludnému balvanu (data trasy © OpenStreetMap) */
+const TRAIL = [[49.83113, 18.14974], [49.83067, 18.14999], [49.83067, 18.15005], [49.83034, 18.15016], [49.83023, 18.15057], [49.83015, 18.15065], [49.82892, 18.15016], [49.82796, 18.15160], [49.82738, 18.15159], [49.82643, 18.15144], [49.82515, 18.15191], [49.82474, 18.15215], [49.82463, 18.15214], [49.82437, 18.15177], [49.82424, 18.15145], [49.82388, 18.15171], [49.82359, 18.15220], [49.82345, 18.15229], [49.82314, 18.15229], [49.82296, 18.15217], [49.82267, 18.15309]];
+/* Měkký zámek polohou: úkol se odemkne až v okruhu místa. */
+const GATE = { babka: "babka", doupe: "doupe", boj: "socha" };
 const GATE_RADIUS_M = 80;
-const STAGE_TARGET = { zakazka: null, hospoda: s => state.senses.hospoda ? "mistoCinu" : "hospoda", mistocinu: null, babka: null, pivovar: "pivovar", doupe: "doupe", boj: "socha" };
+/* Kam medailon vede během jednotlivých stanovišť */
+const STAGE_TARGET = { hospoda: s => state.senses.hospoda ? "mistoCinu" : "hospoda", babka: "babka", doupe: "doupe", kostel: "kostel", poklad: "poklad", boj: "socha" };
 
 /* ======================================================================
    OBSAH HRY: texty, odpovědi, nápovědy. {klíč} se nahradí místem výše.
@@ -415,27 +425,29 @@ const CONFIG = {
     accept: "Zlomit pečeť a vydat se na lov"
   },
   stages: [
-    { id: "zakazka", type: "lock", numeral: "I", title: "Zakázka z vývěsky", place: "{hospoda}",
-      travel: "Hejtmanův písař byl zjevně opilý. Místo, kde se lidé ztrácejí, nenapsal rovnou, ale ukryl ho do textu zakázky. Rozluštěte, ve které hospodě stopy začínají.",
+    { id: "zakazka", type: "lock", title: "Zakázka z vývěsky", place: "tam, kde právě jste",
+      travel: "Hejtmanův písař byl zjevně opilý. Hospodu, ze které se lidé ztrácejí, nenapsal rovnou, ale ukryl ji do textu zakázky. Rozluštěte, kde stopy začínají.",
       task: "Najděte v textu zakázky název hospody a zadejte ho.",
-      answers: ["{hospodaSifra}", "{hospoda}"],
-      hints: ["Název je schovaný přímo v textu zakázky. Čtěte pozorně, písař se nejspíš prozradil inkoustem.", "Některá písmena jsou obtažená silněji než ostatní. Čtěte je za sebou.", "Hledaná hospoda: {hospoda}."],
-      masterCode: "MISTR1",
-      lore: "Písař sice pil, ale stopu nechal jasnou. Všechno začíná v hospodě, kde se ztracení štamgasti viděli naposledy.",
+      answers: ["{hospodaSifra}", "Porubská Myslivna", "Restaurace Myslivna", "{hospoda}"],
+      hints: ["Název je schovaný přímo v textu zakázky. Čtěte pozorně, písař se nejspíš prozradil inkoustem.", "Některá písmena jsou obtažená silněji než ostatní. Čtěte je za sebou.", "Hledaná hospoda je {hospodaSifra}."],
+      masterCode: "KIKIMORA14",
+      lore: "Písař sice pil, ale stopu nechal jasnou. Všechno začíná v Myslivně, kde se ztracení štamgasti viděli naposledy.",
+      next: { place: "{hospoda}", key: "hospoda", note: "Stačí dojít před hospodu, dovnitř nemusíte." },
       bestiary: { label: "Oběti", text: "Štamgasti, kteří se pozdě večer vracejí z hospody." } },
 
-    { id: "hospoda", type: "senses", numeral: "II", title: "Po stopách štamgastů", place: "{hospoda} → {mistoCinu}",
+    { id: "hospoda", type: "senses", title: "Po stopách štamgastů", place: "{hospoda}",
       travel: "Stojíte před hospodou, kde stopy začínají. Obyčejné oko tu vidí jen dlažbu a nedopalky. Zaklínač vidí víc.",
-      sensesIntro: "Aktivujte zaklínačské smysly. Stopa se rozsvítí jen kolem vás, takže ji musíte jít krok za krokem. Medailon zesílí, jak se budete blížit k místu činu.",
-      task: "Jděte po stopě. Cestou minete {cedule}. Co na ní stojí?",
-      answers: ["stopa"],
-      hints: ["Odpověď najdete cestou, ne až na konci stopy.", "Dívejte se nahoru, cedule visí ve výšce očí nebo výš.", "Odpověď je napsaná na: {cedule}."],
-      masterCode: "MISTR2",
-      lore: "Stopa končí náhle. Dál už nevede nic, jen ticho, rozbité sklo a zápach.",
+      sensesIntro: "Aktivujte zaklínačské smysly a jděte po stopě až na konec, je to něco přes kilometr. Stopa se rozsvítí jen kolem vás a medailon zesílí, jak se budete blížit k místu činu.",
+      task: "Stopa končí u velkého kamene na podstavci. Vedle něj je tabule. Jaký je to podle ní balvan? Stačí jedno slovo.",
+      answers: ["bludný", "bludný balvan", "porubský bludný balvan", "porubský bludný"],
+      hints: ["Stopa vede přes ulici Na Návsi a končí u Vřesinské ulice.", "Tabule stojí přímo u kamene. Hledejte název: Porubský ... balvan.", "Je to BLUDNÝ balvan."],
+      masterCode: "BRUXA27",
+      lore: "Bludný balvan. Kolem něj zabloudili i štamgasti z Otravy, jenže na rozdíl od kamene už nikam nedošli. V kameni zejí díry, jako by do něj někdo zatínal drápy.",
+      next: { place: "Zůstaňte u balvanu", note: "Jste na místě činu. Teď ho ohledáte." },
       bestiary: { label: "Lov", text: "Číhá v mlze na cestě z hospody. Loví ty, kdo jdou sami a s plným žaludkem." } },
 
-    { id: "mistocinu", type: "evidence", numeral: "III", title: "Místo činu", place: "{mistoCinu}",
-      travel: "Stopy končí. Všude jsou známky prudkého boje a cákance krve. Celé to tu páchne lihem a cigaretovým kouřem. Tohle nezní jako nic z běžného zaklínačského bestiáře.",
+    { id: "mistocinu", type: "evidence", title: "Místo činu", place: "{mistoCinu}",
+      travel: "Tady stopy končí. Všude jsou známky prudkého boje a cákance krve. Celé to tu páchne lihem a cigaretovým kouřem. Tohle nezní jako nic z běžného zaklínačského bestiáře.",
       evidenceIntro: "Ohledejte stopy. Každá skrývá kousek vzkazu, ale nevydá ho zadarmo.",
       evidence: [
         { name: "Rozbitý půllitr", icon: "mug", puzzle: "shards", fragment: "Na takové věci",
@@ -447,72 +459,101 @@ const CONFIG = {
         { name: "Krvavá kaluž", icon: "drop", puzzle: "drops", fragment: "stará babka,", syllables: ["STA", "RÁ ", "BAB", "KA,"],
           text: "Krev páchne lihem tak silně, že by se dala zapálit. Kapky tvoří stopu.",
           howto: "Krev stékala od největší kapky k nejmenší. Klepejte na kapky ve stejném pořadí." },
-        { name: "Utržená zástěra", icon: "cloth", puzzle: "strips", fragment: "co sedává u {babka}.",
+        { name: "Utržená zástěra", icon: "cloth", puzzle: "strips", fragment: "co bydlí na {babka}.",
           text: "Hospodská zástěra. Na lemu někdo naškrábal vzkaz, jenže lem je roztrhaný na pruhy.",
           howto: "Klepněte na dva pruhy a prohodíte je. Seřaďte je, ať vzkaz dává smysl." }
       ],
-      task: "Najděte babku. Až budete na místě, zjistěte {babkaOtazka}.",
-      answers: ["babka"],
-      hints: ["Poskládejte útržky v pořadí, v jakém leží.", "Babka sedává na místě: {babka}.", "Na místě zjistěte: {babkaOtazka}."],
-      masterCode: "MISTR3",
-      lore: "Babka tu opravdu sedí. Kývne na vás, jako by vás čekala, a poklepe na místo vedle sebe.",
+      hints: ["Půllitr: ucho patří doprava, pěna nahoru. Nedopalek: první slovo má osm písmen a říká, co dělá dobrá hlava.", "Nedopalek skrývá slova PAMATUJE JEN. Kapky berte od největší.", "Celý vzkaz: Na takové věci pamatuje jen stará babka, co bydlí na {babka}."],
+      masterCode: "GRYF63",
+      lore: "Vzkaz je jasný. Na takové věci pamatuje jen stará babka. Jestli někdo ví, co po nocích loví štamgasty, je to ona.",
+      next: { place: "{babka}", key: "babka", note: "Dům číslo 66. Je to nejdelší úsek, asi 20 minut chůze." },
       bestiary: { label: "Druh", text: "Neznámý. Páchne lihem a cigaretovým kouřem, obětem vysává krev." } },
 
-    { id: "babka", type: "lock", numeral: "IV", title: "Babka pamětnice", place: "{babka}",
-      travel: "Babka si odkašle, upije z placatky a začne vyprávět.",
+    { id: "babka", type: "lock", title: "Babka pamětnice", place: "{babka}",
+      travel: "Babka nikomu neotvírá. Návštěvy přijímá zásadně přes megaskop, kterým si čarodějové volali dávno před tím, než to začalo být v módě. Nezvoňte, v tomhle světě tam bydlí někdo úplně jiný.",
+      task: "Nalaďte megaskop na babčinu frekvenci. Na domě hledejte kromě čísla 66 ještě druhé, trojmístné číslo.",
+      answers: ["281", "281/66"],
+      hints: ["Domy tu mívají dvě čísla. Menší platí pro ulici, větší je popisné.", "Hledejte druhou cedulku na stejném domě.", "Babčina frekvence je 281."],
+      masterCode: "LESNIK38",
       video: null,     // sem přijde video s babkou (soubor nahrajeme ke stránce)
       subtitles: "Kdykoli se v Otravě udělala velká kalba, probudil se démon alkoholu. Loví opilce a saje jim krev, protože je v ní víc lihu než krve. A po téhle svatbě zase hladoví. Vím, co na něj platí. Ale nejdřív něco pro mě.",
-      task: "Babka chce protislužbu: natočte, jak jí zpíváte pijáckou píseň, a pošlete video do skupiny. Babka vám pošle zpátky jedno slovo. Zadejte ho sem.",
-      answers: ["otravar"],
-      hints: ["Slovo dostanete jako odpověď na své video.", "Je to jméno piva.", "Slovo je OTRAVAR."],
-      masterCode: "MISTR4",
-      lore: "Babka se spokojeně usměje: „Otravar. Nic jiného na něj neplatí. Najdete ho v pivovaru.“",
-      bestiary: { label: "Původ", text: "Probouzí ho velká kalba ve vsi Otrava. Naposledy svatba." } },
+      phase2: { hid: "babka2",
+        task: "Babka chce protislužbu: natočte, jak jí zpíváte pijáckou píseň, a pošlete video do skupiny. Babka vám pošle zpátky jedno slovo. Zadejte ho sem.",
+        answers: ["otravar"],
+        hints: ["Slovo dostanete jako odpověď na své video.", "Je to jméno piva.", "Slovo je OTRAVAR."] },
+      lore: "„Otravar. Nic jiného na něj neplatí, žádný zaklínačský lektvar. Ale nejdřív zjistěte, kde se ta potvora schovává. Spávala ve sklepích pod starým zámkem,“ řekne babka a megaskop zhasne.",
+      next: { place: "{doupe}", key: "doupe", note: "Pokračujte ulicí Záhumenní přes most." },
+      bestiary: { label: "Původ", text: "Démon alkoholu. Probouzí ho velká kalba ve vsi Otrava. Naposledy svatba." } },
 
-    { id: "pivovar", type: "lock", numeral: "V", title: "Pivovar Otravar", place: "{pivovar}",
+    { id: "doupe", type: "lair", title: "Vstup do doupěte", place: "{doupe}",
+      travel: "Přicházíte k zavalenému vchodu do sklepení pod starým zámkem. Kameny jsou příliš těžké na ruce. Je čas na znamení Aard.",
+      aardIntro: "Obtáhněte prstem runu znamení od jedničky po pětku, bez zvednutí prstu.",
+      mazeIntro: "Za kameny se táhne temná chodba a svítí vám jen pochodeň. Projděte ji až na konec. Písmena na stěnách prozradí, kam démon zamířil.",
+      hints: ["Runu obtahujte pomalu, bod po bodu.", "V bludišti se vyplatí držet jedné stěny.", "Slovo z bludiště je {doupeSlovo}."],
+      masterCode: "BAZILISEK51",
+      lore: "Doupě je prázdné. Zbyl v něm jen pach lihu a stěny popsané cizími vzpomínkami. Takhle ta potvora loví: nejdřív vypije krev a pak vzpomínky. Lidé tomu ráno říkají okno. Poslední stopa vede ke kostelu.",
+      next: { place: "{kostel}", key: "kostel", note: "Zhruba pět minut chůze." },
+      bestiary: { label: "Doupě", text: "Sklepení pod starým zámkem. Vchod otevře jen znamení Aard." } },
+
+    { id: "kostel", type: "memory", title: "První vzpomínka", place: "{kostel}",
+      travel: "Démon tu byl těsně před vámi. Slídí po vzpomínkách, které mají cenu, a tohle místo vám jich určitě pár schovává. Zachraňte svou vzpomínku dřív, než ji vypije.",
+      prompts: [{ q: "Co se vám vybaví, když tu stojíte? Napište to spolu, stačí pár vět.", btn: "Zachránit vzpomínku" }],
+      extra: "A vyfoťte se tu spolu. Tentokrát bez bojové pózy.",
+      hints: [], masterCode: "STRYGA72",
+      lore: "Vzpomínka je v bezpečí, zapsaná inkoustem, který líh nerozpustí. Démon někde v dálce vztekle zařval. Je čas opatřit si zbraň.",
+      next: { place: "Nejbližší obchod: prodejna Hruška u kostela", key: "obchod", note: "Poslouží ale kterýkoli obchod, kde mají pivo Ostravar." },
+      bestiary: { label: "Potrava", text: "Krev s lihem a vzpomínky. Po jeho návštěvě zbude jen okno." } },
+
+    { id: "lektvar", type: "lock", check: "abv", title: "Nejhorší pivo na světě", place: "{obchod}",
       travel: "Žádný zaklínačský lektvar démona nepřemůže. Podle babky ho porazí jen nejhorší pivo na světě. A protože tady není Starobrno, musí stačit Otravar.",
-      riddle: "Sežeňte plechovku Otravaru. Prodávají ho v pivovaru: {pivovar}.",
-      task: "Ověřte, že máte pravý lektvar. Najděte na plechovce: {plechovka}.",
-      answers: ["10"],
-      hints: ["Údaj je vytištěný přímo na plechovce.", "Hledejte malým písmem u složení.", "Hledaný údaj: {plechovka}."],
-      masterCode: "MISTR5",
-      lore: "Plechovka je pravá, lektvar máte. Babka vám na rozloučenou ještě pošeptala, kde démon spí.",
+      riddle: "V našem světě se Otravar prodává pod jménem Ostravar. Kupte jednu plechovku nebo láhev, na druhu nezáleží. Neotvírejte ji, budete ji potřebovat v boji.",
+      task: "Ověřte, že máte pravý lektvar. Kolik procent alkoholu má? Číslo je na obalu.",
+      answers: ["4,1"],
+      hints: ["Číslo je drobným písmem u složení a je za ním „% obj.“", "Bývá mezi 4 a 7.", "Nemají Ostravar? Zkuste další obchod cestou. Když nepochodíte ani tam, kupte jiné špatné pivo a opište procenta z něj."],
+      masterCode: "GHUL84",
+      lore: "Lektvar je pravý. Je cítit přesně tak zle, jak babka slibovala.",
+      next: { place: "{poklad}", key: "poklad", note: "Démon tam čenichá po další vzpomínce." },
       bestiary: { label: "Slabina", text: "Nejhorší pivo na světě. Žádný zaklínačský lektvar nezabírá." } },
 
-    { id: "doupe", type: "lair", numeral: "VI", title: "Vstup do doupěte", place: "{doupe}",
-      travel: "Přicházíte před zavalenou jeskyni. Kameny jsou příliš těžké na ruce. Je čas na znamení Aard.",
-      riddle: "Babčina slova: démon spí tam, kde {doupe}.",
-      aardIntro: "Obtáhněte prstem runu znamení od jedničky po pětku, bez zvednutí prstu.",
-      mazeIntro: "Za kameny se táhne temná jeskyně a svítí vám jen pochodeň. Najděte cestu k démonovi. Písmena na stěnách prozradí, kde na vás čeká.",
-      hints: ["Runu obtahujte pomalu, bod po bodu.", "V bludišti se vyplatí držet jedné stěny.", "Slovo z bludiště je {doupeSlovo}."],
-      masterCode: "MISTR6",
-      lore: "Na konci jeskyně je cítit líh a slyšet chrápání. Démon na vás čeká.",
-      bestiary: { label: "Doupě", text: "Zavalená jeskyně, kterou otevře jen znamení Aard." } },
+    { id: "poklad", type: "memory", title: "Druhá vzpomínka", place: "{poklad}",
+      travel: "Démon to zkouší ještě jednou. Tentokrát jde po vzpomínce, kterou má každý z vás trochu jinak. Napište ji každý sám a toho druhého nenechte koukat.",
+      prompts: [
+        { q: "Píše první z vás: která chvíle se ti s tímhle místem spojí jako první?", btn: "Schovat a předat telefon" },
+        { q: "Teď píše druhý z vás. Předchozí odpověď je schovaná. Která chvíle se s tímhle místem jako první spojí tobě?", btn: "Odhalit obě vzpomínky" }],
+      hints: [], masterCode: "VLKODLAK19",
+      lore: "Dvě vzpomínky, jeden příběh. Na tohle démon nemá. Stáhl se tam, kde se cítí silný: k nohám starého hutníka.",
+      next: { place: "{socha}", key: "socha", note: "Tady proběhne závěrečný boj. Vezměte si s sebou Ostravar." },
+      bestiary: { label: "Strach", text: "Nesnese vzpomínky, které patří dvěma lidem najednou." } },
 
-    { id: "boj", type: "finale", numeral: "VII", title: "Boj", place: "{socha}",
+    { id: "boj", type: "finale", title: "Boj", place: "{socha}",
       travel: "S démonem se pustíte do lítého boje, ale démona alkoholu sami dobře znáte. Když vidí, že prohrává, vyzve vás ke své nejvražednější hře: ragecage. Netuší, že vyzývá ty pravé mistry.",
-      riddle: "Démon čeká u: {socha}.",
-      task: "Porazte démona: vyfoťte se, jak ho epicky likvidujete, a pošlete fotku do skupiny jako důkaz. Zadavatel vám pošle zpět slovo moci.",
+      riddle: "Démon posedl sochu Hutníka. Stojí přímo před vámi.",
+      task: "Porazte démona: vyfoťte se, jak sochu Hutníka epicky likvidujete, a pošlete fotku do skupiny jako důkaz. Jen symbolicky, socha za nic nemůže. Zadavatel vám pošle zpět slovo moci.",
       answers: ["rihnuti", "říhnutí"],
       hints: ["Slovo moci dostanete jako odpověď na svou fotku.", "Je to zvuk, kterým démon skončí.", "Slovo moci je ŘÍHNUTÍ."],
-      masterCode: "MISTR7",
+      masterCode: "HARPYJE46",
       lore: "Partie končí stejně rychle, jako začala. Démon je uzavřen ve vaší kleci a klopí jeden kelímek za druhým. V nestřeženém okamžiku mu do kelímku vlijete Otravar. Dva přesné míčky a démon ho s vypoulenýma očima chlemtá. Zbledne, zrudne a noc protne nejmocnější říhnutí v dějinách. Démon se rozletí na kousíčky a rozplyne se v měsíčním světle. Na zemi zacinká víčko od Zelené. Jediné, co po něm zbylo.",
-      bestiary: { label: "Trofej", text: "Víčko od Zelené. Jediné, co po démonovi zbylo." } }
+      bestiary: { label: "Trofej", text: "Víčko od Zelené. Zacinkalo a zmizelo v kanálu." } }
   ],
   ending: {
     title: "Zakázka splněna",
     text: "Otrava je zachráněna a štamgasti se mohou bez obav vracet domů. Hejtman Vojtěch vás čeká s odměnou: {odmena}.",
     password: "Démon alkoholu je poražen",
-    passwordNote: "Řekněte hejtmanovi tohle heslo a předložte víčko od Zelené.",
+    passwordNote: "Řekněte hejtmanovi tohle heslo. Nic jiného předkládat nemusíte.",
     chestCode: null   // pokud bude truhla: např. "4271" se ukáže místo hesla
   }
 };
 /* ====================================================================== */
 
 const STEPS = CONFIG.stages;
-const KEY = "mokry-hon-v3";
+["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"].forEach((n, i) => { if (STEPS[i]) STEPS[i].numeral = n; });
+const KEY = "mokry-hon-v4";
+const isOrg = () => location.hash === "#organizatori";   // ukázkový režim s odpověďmi a kódy: adresa hry + #organizatori
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cur = s => (s.phase2 && state.mega) ? Object.assign({}, s, s.phase2) : s;
+const mapLink = k => GEO[k] ? `<a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${GEO[k].join(",")}">Otevřít trasu v mapách</a>` : "";
 const fill = s => String(s ?? "").replace(/\{(\w+)\}/g, (m, k) => PLACES[k] ?? m);
-const blank = () => ({ step: -1, solved: {}, hints: {}, nextHintAt: {}, demo: true, sound: false, startedAt: 0, finishedAt: 0, masterUsed: 0, fresh: null, senses: {}, evidence: [], aard: false, maze: null, trailSeen: [], sensesEnd: false, gateOk: {}, gatePenalty: 0 });
+const blank = () => ({ step: -1, solved: {}, hints: {}, nextHintAt: {}, demo: false, sound: false, startedAt: 0, finishedAt: 0, masterUsed: 0, fresh: null, senses: {}, evidence: [], aard: false, maze: null, trailSeen: [], sensesEnd: false, gateOk: {}, gatePenalty: 0, mega: false, memories: {} });
 let state = blank();
 function load(saved) {
   if (saved && typeof saved.step === "number") return Object.assign(blank(), saved);
@@ -664,18 +705,22 @@ const ICONS = {
   hospoda: '<path d="M-7 -8 h11 v15 h-11 z" fill="#3b2d22"/><path d="M4 -4 q6 0 6 4 q0 4 -6 4" stroke="#3b2d22" stroke-width="2" fill="none"/><path d="M-8 -10 q6 -5 13 0" stroke="#efe4cc" stroke-width="3" fill="none"/>',
   mistocinu: '<path d="M-7 -7 L7 7 M7 -7 L-7 7" stroke="#8f1d1d" stroke-width="3"/><circle cx="9" cy="6" r="2.5" fill="#8f1d1d"/><circle cx="-9" cy="-3" r="1.8" fill="#8f1d1d"/>',
   babka: '<path d="M-10 2 h20 M-8 2 v6 M8 2 v6 M-10 -2 h20" stroke="#3b2d22" stroke-width="2.5"/><circle cx="0" cy="-9" r="3.2" fill="#3b2d22"/><path d="M-3 -6 l-2 8 h10 l-2 -8z" fill="#3b2d22"/>',
-  pivovar: '<ellipse rx="9" ry="10" fill="#6b4a2a" stroke="#3b2d22" stroke-width="2"/><path d="M-9 -4 h18 M-9 4 h18" stroke="#3b2d22" stroke-width="2"/>',
+  kostel: '<path d="M-4 8 V-6 L0 -15 L4 -6 V8 Z M4 8 V-1 H12 V8 Z" fill="#3b2d22"/><path d="M0 -20 v6 M-2.5 -18 h5" stroke="#3b2d22" stroke-width="1.6"/>',
+  poklad: '<path d="M-11 8 V-3 L0 -11 L11 -3 V8 Z" fill="#3b2d22"/><path d="M-6 8 V-1 M0 8 V-1 M6 8 V-1" stroke="#d9c8a2" stroke-width="2"/>',
+  lektvar: '<ellipse rx="9" ry="10" fill="#6b4a2a" stroke="#3b2d22" stroke-width="2"/><path d="M-9 -4 h18 M-9 4 h18" stroke="#3b2d22" stroke-width="2"/>',
   doupe: '<path d="M-12 8 Q-12 -10 0 -10 Q12 -10 12 8 Z" fill="#3b2d22"/><path d="M-6 8 Q-6 -3 0 -3 Q6 -3 6 8 Z" fill="#120e0b"/>',
   boj: '<circle cy="-11" r="3.5" fill="#3b2d22"/><path d="M0 -7 V5 M-7 -3 L7 -6 M0 5 L-5 12 M0 5 L5 12" stroke="#3b2d22" stroke-width="2.5" stroke-linecap="round"/><path d="M7 -6 L16 -16" stroke="#8f1d1d" stroke-width="2"/>'
 };
 const MAP_PLACES = [
-  { id: "svatba", x: 46, y: 186, label: "Svatba", after: null },
-  { id: "hospoda", x: 104, y: 142, label: "Hospoda", after: "zakazka" },
-  { id: "mistocinu", x: 158, y: 176, label: "Místo činu", after: "hospoda" },
-  { id: "babka", x: 206, y: 126, label: "Babka", after: "mistocinu" },
-  { id: "pivovar", x: 262, y: 168, label: "Pivovar Otravar", after: "babka" },
-  { id: "doupe", x: 292, y: 76, label: "Doupě", after: "pivovar" },
-  { id: "boj", x: 214, y: 48, label: "Bojiště", after: "doupe" }
+  { id: "svatba", x: 112, y: 36, label: "Svatba", after: null },
+  { id: "hospoda", x: 46, y: 62, label: "Myslivna", after: "zakazka" },
+  { id: "mistocinu", x: 84, y: 152, label: "Místo činu", after: "hospoda" },
+  { id: "babka", x: 192, y: 192, label: "Babka", after: "mistocinu" },
+  { id: "doupe", x: 290, y: 178, label: "Doupě", after: "babka" },
+  { id: "kostel", x: 214, y: 138, label: "Kostel", after: "doupe" },
+  { id: "lektvar", x: 288, y: 122, label: "Otravar", after: "kostel" },
+  { id: "poklad", x: 208, y: 86, label: "Poklad", after: "lektvar" },
+  { id: "boj", x: 280, y: 68, label: "Hutník", after: "poklad" }
 ];
 function renderMap() {
   const on = p => p.after === null ? true : !!state.solved[p.after];
@@ -686,7 +731,7 @@ function renderMap() {
   const trails = MAP_PLACES.slice(1).map((p, i) => { const a = MAP_PLACES[i];
     const mx = (a.x + p.x) / 2 + (i % 2 ? 14 : -14), my = (a.y + p.y) / 2 + (i % 2 ? -10 : 10);
     return `<path class="map-trail ${on(p) ? "on" : ""}" d="M${a.x} ${a.y} Q ${mx} ${my} ${p.x} ${p.y}" stroke="#8f1d1d" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 8" fill="none"/>`; }).join("");
-  const trees = [[30,60],[44,72],[26,84],[140,40],[156,30],[300,200],[316,186],[96,214],[250,100],[178,92],[120,96]]
+  const trees = [[16,96],[30,108],[18,120],[150,64],[164,54],[322,204],[326,140],[40,190],[120,206],[140,112],[128,100]]
     .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#7d8a5a" opacity=".55"/><circle cx="${x + 5}" cy="${y + 3}" r="5" fill="#6b7a4c" opacity=".55"/>`).join("");
   $("#mapcard").innerHTML = `
   <svg viewBox="0 0 340 230" role="img" aria-label="Stylizovaná mapa vsi Otrava">
@@ -701,7 +746,7 @@ function renderMap() {
       ${trees}
     </g>
     <g transform="translate(250 22)"><rect x="-4" y="-14" width="84" height="22" fill="#e6d8b8" stroke="#7a6446"/><text x="38" y="2" text-anchor="middle" font-family="Pirata One, Georgia, serif" font-size="17" fill="#3b2d22">Ves Otrava</text></g>
-    <g transform="translate(26 24)" fill="none" stroke="#5a4a3a"><circle r="10"/><path d="M0 -14 L3 0 L0 14 L-3 0 Z" fill="#5a4a3a"/><text y="-17" text-anchor="middle" font-size="10" fill="#5a4a3a" stroke="none" font-family="Alegreya SC, Georgia, serif">S</text></g>
+    <g transform="translate(22 30)" fill="none" stroke="#5a4a3a"><circle r="10"/><path d="M0 -14 L3 0 L0 14 L-3 0 Z" fill="#5a4a3a"/><text y="-17" text-anchor="middle" font-size="10" fill="#5a4a3a" stroke="none" font-family="Alegreya SC, Georgia, serif">S</text></g>
     ${trails}${places}
     <rect width="340" height="230" fill="url(#vig)"/>
   </svg>`;
@@ -714,7 +759,7 @@ function renderMap() {
 function renderBestiary() {
   $("#bestiary").innerHTML = STEPS.map(s => { const k = !!state.solved[s.id];
     return `<div><dt>${s.bestiary.label}</dt><dd class="${k ? "" : "locked"}">${k ? s.bestiary.text : "Zatím nevíte. Odhalí se u stopy " + s.numeral + "."}</dd></div>`; }).join("");
-  $("#beastShape").setAttribute("opacity", String(.15 + STEPS.filter(s => state.solved[s.id]).length * .12));
+  $("#beastShape").setAttribute("opacity", String(.15 + STEPS.filter(s => state.solved[s.id]).length * .09));
 }
 function renderJournal() {
   const items = STEPS.filter(s => state.solved[s.id]);
@@ -725,7 +770,7 @@ function fmt(ms) { const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(
 function tickClock() { const c = $("#clock"); c.textContent = state.startedAt ? "Na lovu " + fmt((state.finishedAt || Date.now()) - state.startedAt) : ""; }
 function renderHeader() {
   $("#pips").innerHTML = STEPS.map((s, i) => `<span class="pip ${state.solved[s.id] ? "done" : (i === state.step ? "now" : "")}"></span>`).join("");
-  $("#subline").textContent = state.step < 0 ? "Zakázka čeká na přijetí" : state.step >= STEPS.length ? "Zakázka splněna" : `Stopa ${STEPS[state.step].numeral} ze ${STEPS[STEPS.length - 1].numeral}`;
+  $("#subline").textContent = state.step < 0 ? "Zakázka čeká na přijetí" : state.step >= STEPS.length ? "Zakázka splněna" : `Stopa ${STEPS[state.step].numeral} z ${STEPS[STEPS.length - 1].numeral}`;
   tickClock();
 }
 
@@ -762,10 +807,10 @@ function lockHTML(s, solved) {
     </form>`;
 }
 function helpHTML(s) {
-  const used = state.hints[s.id] || 0, fresh = state.fresh === s.id + ":h";
+  const id = s.hid || s.id, used = state.hints[id] || 0, fresh = state.fresh === id + ":h";
   return `<div class="hints" id="hints">
       ${s.hints.slice(0, used).map((h, i) => `<div class="hint ${fresh && i === used - 1 ? "fresh" : ""}"><span class="n">Zaklínačské smysly ${i + 1}/${s.hints.length}</span>${fill(h)}</div>`).join("")}
-      ${used < s.hints.length ? `<button class="ghost" type="button" id="hintBtn">Použít zaklínačské smysly (nápověda ${used + 1}/${s.hints.length})</button>` : ""}
+      ${used < s.hints.length ? `<button class="ghost" type="button" id="hintBtn">Nápověda (${used + 1} ze ${s.hints.length})</button>` : ""}
     </div>
     <details class="master"><summary>Zaseknutí? Zadejte mistrovský kód od organizátorů</summary>
       <form class="lock" id="masterForm" autocomplete="off">
@@ -781,37 +826,40 @@ function renderStage(s) {
   const isLast = state.step === STEPS.length - 1;
   const freshLore = state.fresh === s.id;
   let special = "", lockReady = true;
-  if (s.type === "senses") { special = sensesHTML(s); lockReady = !!state.senses[s.id]; }
+  if (s.type === "senses" && !solved) { special = sensesHTML(s); lockReady = !!state.senses[s.id]; }
   if (s.type === "evidence") { special = evidenceHTML(s); lockReady = state.evidence.length >= s.evidence.length; }
-  if (s.type === "lair") { special = lairHTML(s); lockReady = false; }
+  if (s.type === "lair") special = lairHTML(s);
+  if (s.type === "memory") special = memoryHTML(s, solved);
   if (s.id === "babka") special = babkaHTML(s);
   if (s.id === "zakazka") special = contractHTML();
-  const showLock = s.type !== "lair";
+  const c = cur(s), showLock = s.type !== "lair" && s.type !== "evidence" && s.type !== "memory";
   $("#screen").innerHTML = `
     <article class="notice ${state.step % 2 ? "tilt" : ""}" id="card">
       <div class="headrow"><p class="kicker">Stopa ${s.numeral}</p></div>
       <h2>${s.title}</h2>
-      <p class="place">${solved ? fill(s.place) : "Kam dál? Rozluštěte stopu."}</p>
-      <p>${s.travel}</p>
+      <p class="place">Kde: ${fill(s.place)}</p>
+      <p>${fill(s.travel)}</p>
       ${s.riddle ? `<div class="riddle"><b>Indicie</b>${fill(s.riddle)}</div>` : ""}
       ${solved ? "" : medalHTML(s)}
       ${s.type === "lair" && !solved ? gateHTML(s) : ""}
       ${special}
-      <div class="block ${showLock && !lockReady && !solved ? "hidden" : ""}" id="lockBlock">
-        ${showLock ? `<h3>${s.type === "finale" ? "Souboj" : "Na místě"}</h3><p>${fill(s.task)}</p>${solved ? "" : gateHTML(s)}${lockHTML(s, solved)}` : ""}
-        ${solved ? "" : helpHTML(s)}
-      </div>
+      ${showLock ? `<div class="block ${lockReady || solved ? "" : "hidden"}" id="lockBlock">
+        <h3>${s.type === "finale" ? "Souboj" : s.phase2 && !state.mega && !solved ? "Ladění megaskopu" : "Úkol"}</h3><p>${fill(c.task)}</p>${solved ? "" : gateHTML(s)}${lockHTML(c, solved)}</div>` : ""}
+      ${s.type === "evidence" && !solved ? `<div class="block ${lockReady ? "" : "hidden"}" id="lockBlock"><button type="button" class="btn wide" id="evDone">Zapsat vzkaz do deníku</button></div>` : ""}
+      ${solved ? "" : `<div class="block">${helpHTML(c)}</div>`}
       ${solved ? `
       <div class="lore">
         <div class="headrow"><h3>${s.type === "finale" ? "Démon padl" : "Stopa odemčena"}</h3></div>
         <p style="margin:0" class="${freshLore ? "ink" : ""}">${s.lore}</p>
       </div>
-      <div class="block"><button class="btn wide" id="next" type="button">${isLast ? "Vyzvednout odměnu" : "Jít po stopě dál"}</button></div>` : ""}
+      ${s.next ? `<div class="nextstop"><b>Dál jděte sem</b><span class="where">${fill(s.next.place)}</span>${s.next.note ? `<span class="nt">${fill(s.next.note)}</span>` : ""}${s.next.key ? mapLink(s.next.key) : ""}</div>` : ""}
+      <div class="block"><button class="btn wide" id="next" type="button">${isLast ? "Vyzvednout odměnu" : "Pokračovat na další stopu"}</button></div>` : ""}
     </article>`;
   state.fresh = null;
   if (!solved) wireGate(s);
   if (!solved && s.type !== "senses") wireMedal(s); else if (solved) stopGeo();
-  if (s.type === "senses") wireSenses(s);
+  if (s.type === "senses" && !solved) wireSenses(s);
+  if (s.type === "memory" && !solved) wireMemory(s);
   if (s.type === "evidence") wireEvidence(s);
   if (s.type === "lair" && !solved) wireLair(s);
 
@@ -822,32 +870,35 @@ function renderStage(s) {
     });
     return;
   }
+  const evd = $("#evDone"); if (evd) evd.addEventListener("click", () => solve(s));
+  const pass = () => { if (s.phase2 && !state.mega) openMega(s); else solve(s); };
   if (showLock) $("#lock").addEventListener("submit", e => {
     e.preventDefault();
-    const v = norm($("#answer").value);
+    const raw = $("#answer").value, v = norm(raw);
     if (!v) { setMsg("Nejdřív napište odpověď.", true); return; }
-    if (s.answers.some(a => norm(fill(a)) === v)) solve(s);
+    const abv = parseFloat((raw.replace(",", ".").match(/\d+(\.\d+)?/) || [])[0]);
+    if (s.check === "abv" ? abv >= 3.5 && abv <= 7.5 : c.answers.some(a => norm(fill(a)) === v)) pass();
     else { setMsg(s.type === "finale" ? "Démon se jen zasmál a krkl. Tohle slovo moci to není." : "Medailon mlčí. Tohle není ono, zkuste to znovu.", true); SFX.play("wrong"); buzz(120); }
   });
   $("#masterForm").addEventListener("submit", e => {
     e.preventDefault();
-    if (norm($("#master").value) === norm(s.masterCode)) { state.masterUsed += 1; solve(s); }
+    if (norm($("#master").value) === norm(s.masterCode)) { state.masterUsed += 1; pass(); }
     else { $("#mmsg").textContent = "Tenhle kód neplatí. Zkontrolujte ho u organizátorů."; SFX.play("wrong"); }
   });
-  setupHintButton(s);
+  setupHintButton(c);
 }
 
 let hintTimer = null;
 function setupHintButton(s) {
   clearInterval(hintTimer);
   const btn = $("#hintBtn"); if (!btn) return;
-  const used = state.hints[s.id] || 0, label = `Použít zaklínačské smysly (nápověda ${used + 1}/${s.hints.length})`;
-  const tick = () => { const w = Math.ceil(((state.nextHintAt[s.id] || 0) - Date.now()) / 1000);
+  const id = s.hid || s.id, used = state.hints[id] || 0, label = `Nápověda (${used + 1} ze ${s.hints.length})`;
+  const tick = () => { const w = Math.ceil(((state.nextHintAt[id] || 0) - Date.now()) / 1000);
     if (w > 0) { btn.disabled = true; btn.textContent = `Smysly se zotavují, další nápověda za ${w} s`; } else { btn.disabled = false; btn.textContent = label; clearInterval(hintTimer); } };
   tick(); hintTimer = setInterval(tick, 1000);
   btn.addEventListener("click", () => {
     if (btn.disabled) return;
-    state.hints[s.id] = used + 1; state.nextHintAt[s.id] = Date.now() + CONFIG.hintDelaySec * 1000; state.fresh = s.id + ":h";
+    state.hints[id] = used + 1; state.nextHintAt[id] = Date.now() + CONFIG.hintDelaySec * 1000; state.fresh = id + ":h";
     save(); senses();
     const hb = $("#hints"); const tmp = document.createElement("div"); tmp.innerHTML = helpHTML(s);
     hb.replaceWith(tmp.querySelector("#hints")); state.fresh = null; setupHintButton(s);
@@ -856,7 +907,7 @@ function setupHintButton(s) {
 function setMsg(t, bad) { const m = $("#msg"); m.textContent = t; m.className = "msg" + (bad ? " bad" : ""); }
 
 async function solve(s) {
-  document.querySelectorAll("#card button, #card input").forEach(el => el.disabled = true);
+  document.querySelectorAll("#card button, #card input, #card textarea").forEach(el => el.disabled = true);
   if (s.type === "finale") await battle();
   else { SFX.play("medallion"); SFX.play("clink"); buzz([80, 60, 80, 60, 160]); }
   shake();
@@ -923,10 +974,10 @@ function wireSenses(s) {
   function pt(ll) { const p = map.latLngToContainerPoint(ll); return [p.x * dpr, p.y * dpr]; }
   function setExtra() {
     let h = "";
-    if (!lit() && !G.on) h += `<button type="button" class="ghost" id="wakeBtn" style="font-size:14px;padding:4px 8px">Probudit medailon (dovede vás k hospodě)</button>`;
-    if (state.demo) { h += `<button type="button" class="ghost" id="simBtn" style="font-size:14px;padding:4px 8px">${sim ? "Zastavit simulaci" : "Simulovat chůzi po stopě"}</button>`;
-      h += `<button type="button" class="ghost" id="hereBtn" style="font-size:14px;padding:4px 8px">Test: stopa začne u mě</button>`; }
-    if (lit()) h += `<button type="button" class="ghost" id="allBtn" style="font-size:14px;padding:4px 8px">Nefunguje poloha? Ukázat celou stopu</button>`;
+    if (!lit() && !G.on) h += `<button type="button" class="ghost" id="wakeBtn" style="font-size:14px;padding:4px 8px">Probudit medailon (dovede vás k Myslivně)</button>`;
+    if (state.demo) { h += `<button type="button" class="ghost" id="simBtn" style="font-size:14px;padding:4px 8px">${sim ? "Zastavit simulaci" : "Jen pro organizátory: simulovat chůzi"}</button>`;
+      h += `<button type="button" class="ghost" id="hereBtn" style="font-size:14px;padding:4px 8px">Jen pro organizátory: stopa začne u mě</button>`; }
+    if (lit()) h += `<button type="button" class="ghost" id="allBtn" style="font-size:14px;padding:4px 8px">Záchrana: nefunguje mi poloha, ukázat celou stopu</button>`;
     extra.innerHTML = h;
     const wb = $("#wakeBtn"); if (wb) wb.addEventListener("click", () => { SFX.force_play("medallion"); geo(); $("#mtext").textContent = "Medailon se probouzí… (povolte přístup k poloze)"; setExtra(); });
     const sb = $("#simBtn"); if (sb) sb.addEventListener("click", () => sim ? stopSim() : startSim());
@@ -971,13 +1022,13 @@ function wireSenses(s) {
     const now = Date.now(); if (Lv.beep && now - lastBeep > Lv.beep) { lastBeep = now; SFX.force_play("ping"); if (Lv.n >= 3) buzz(Lv.n >= 5 ? [60, 40, 60] : 40); }
   }
   function geo() {
-    if (!("geolocation" in navigator)) { note.textContent = "Tenhle prohlížeč polohu neumí. Použijte „Ukázat celou stopu“."; return; }
+    if (!("geolocation" in navigator)) { note.textContent = "Tenhle prohlížeč polohu neumí. Použijte tlačítko „Záchrana“."; return; }
     try {
-      G.watch = navigator.geolocation.watchPosition(p => { if (sim) return; G.pos = [p.coords.latitude, p.coords.longitude]; G.acc = p.coords.accuracy; tickPos(); },
-        err => { if (sim) return; note.textContent = err.code === 1 ? "Přístup k poloze je zakázaný. Povolte ho v prohlížeči, nebo použijte „Ukázat celou stopu“." : "Polohu se nepodařilo zjistit. Zkuste vyjít víc pod širé nebe, případně použijte „Ukázat celou stopu“."; },
+      G.watch = navigator.geolocation.watchPosition(p => { if (sim) return; G.pos = [p.coords.latitude, p.coords.longitude]; G.acc = p.coords.accuracy; if (/^(Polohu se|Přístup k)/.test(note.textContent)) note.textContent = ""; tickPos(); },
+        err => { if (sim) return; note.textContent = err.code === 1 ? "Přístup k poloze je zakázaný. Povolte ho v prohlížeči, nebo použijte tlačítko „Záchrana“." : "Polohu se nepodařilo zjistit. Zkuste vyjít víc pod širé nebe, případně použijte tlačítko „Záchrana“."; },
         { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 });
       G.on = true; G.stage = s.id;
-    } catch (e) { note.textContent = "Poloha tu nefunguje. Otevřete hru přes odkaz na GitHubu, nebo použijte „Ukázat celou stopu“."; }
+    } catch (e) { note.textContent = "Poloha tu nefunguje. Otevřete hru přes odkaz na GitHubu, nebo použijte tlačítko „Záchrana“."; }
   }
   async function activate() {
     const b = $("#sensesBtn"); if (b) { b.disabled = true; b.style.animation = "none"; b.style.opacity = ".5"; }
@@ -1160,10 +1211,37 @@ function wireEvidence(s) {
 
 /* ---- IV. Babka ---- */
 function babkaHTML(s) {
+  if (!state.mega && !state.solved[s.id]) return `<div class="video mega"><div class="ph">Megaskop jen šumí<small>Chybí správná frekvence</small></div></div>`;
   return `<div class="video" id="video">${s.video ? `<video src="${s.video}" controls playsinline preload="metadata"></video>`
     : `<div class="ph">Sem přijde video s babkou</div>`}</div>
     <p class="subs">„${s.subtitles}“</p>`;
 }
+function openMega(s) {
+  state.mega = true; state.gateOk[s.id] = true; save();
+  SFX.play("medallion"); buzz([60, 40, 120]); shake(); vignette(); renderStage(s);
+  const v = $("#video"); if (v) v.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+}
+
+/* ---- Vzpomínky: kostel a Poklad. Zůstávají jen v telefonu hráčů. ---- */
+function memoryHTML(s, solved) {
+  const got = state.memories[s.id] || [];
+  if (solved) return got.length ? `<div class="mems">${got.map(t => `<p>„${esc(t)}“</p>`).join("")}</div>` : "";
+  const q = s.prompts[Math.min(got.length, s.prompts.length - 1)];
+  return `<form class="lock block" id="memForm"><label for="mem">${q.q}</label>
+    <textarea id="mem" rows="3" maxlength="400"></textarea>
+    <button type="submit" class="btn wide">${q.btn}</button><p class="msg bad" id="memMsg"></p>
+    ${s.extra ? `<p>${s.extra}</p>` : ""}</form>`;
+}
+function wireMemory(s) {
+  $("#memForm").addEventListener("submit", e => {
+    e.preventDefault(); const t = $("#mem").value.trim();
+    if (t.length < 3) { $("#memMsg").textContent = "Démon se šklebí. Napište aspoň pár slov."; return; }
+    const got = (state.memories[s.id] || []).concat(t); state.memories[s.id] = got; save();
+    if (got.length >= s.prompts.length) solve(s);
+    else { SFX.play("paper"); renderStage(s); $("#mem").focus(); }
+  });
+}
+
 /* ---- VI. Aard + bludiště ---- */
 const RUNE = [[24, 22], [50, 50], [76, 22], [64, 80], [36, 80]];
 const ROCKS = [[18,62,20],[38,70,24],[62,66,22],[82,72,18],[28,86,22],[52,88,26],[76,88,22],[10,84,14],[92,86,14],[46,54,14],[66,52,12]];
@@ -1360,7 +1438,7 @@ function wireMedal(s) {
         update();
       }, err => {
         $("#mtext").textContent = err.code === 1 ? "Medailon nevidí: přístup k poloze je zakázaný. Povolte ho v prohlížeči a zkuste znovu."
-          : "Polohu se nepodařilo zjistit. Zkuste vyjít víc pod širé nebe."; G.on = false; btn.textContent = "Probudit medailon";
+          : "Polohu se nepodařilo zjistit. Zkuste vyjít víc pod širé nebe."; if (err.code === 1) { G.on = false; btn.textContent = "Probudit medailon"; }
       }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 });
     } catch (e) { $("#mtext").textContent = "Poloha tu nefunguje. Otevřete hru přes odkaz na GitHubu."; }
     loop();
@@ -1403,10 +1481,8 @@ function wireMedal(s) {
     if (G.trail.length > 1) L.polyline(G.trail, { color: "#8f1d1d", weight: 3, dashArray: "2 8", lineCap: "round" }).addTo(G.layers);
     if (G.pos) { L.circleMarker(G.pos, { radius: 9, color: "#ff7a1f", weight: 2, fillColor: "#ffb347", fillOpacity: .9 }).addTo(G.layers);
       if (G.acc) L.circle(G.pos, { radius: Math.min(G.acc, 150), color: "#ff7a1f", weight: 1, fillOpacity: .06 }).addTo(G.layers); }
-    const t = targetCoord(s), used = state.hints[s.id] || 0;
-    if (t && (used >= s.hints.length || state.demo)) L.circleMarker(t, { radius: 7, color: "#8f1d1d", weight: 2, fillColor: "#8f1d1d", fillOpacity: .8 }).addTo(G.layers);
-    else if (t && used >= 2) { const off = [(((s.id.length * 37) % 7) - 3) * 0.00012, (((s.id.length * 53) % 7) - 3) * 0.00018];
-      L.circle([t[0] + off[0], t[1] + off[1]], { radius: 140, color: "#8f1d1d", weight: 2, dashArray: "4 6", fillOpacity: .08 }).addTo(G.layers); }
+    const t = targetCoord(s);
+    if (t) L.circleMarker(t, { radius: 8, color: "#8f1d1d", weight: 2, fillColor: "#8f1d1d", fillOpacity: .8 }).addTo(G.layers);
     if (center && G.pos) G.map.setView(G.pos, 17);
     else if (G.pos && !G.map.getBounds().pad(-.15).contains(G.pos)) G.map.panTo(G.pos);
     $("#geomap").setAttribute("aria-label", "Mapa s vaší polohou");
@@ -1469,6 +1545,7 @@ function renderEnding() {
         <div class="stat"><b>${h}</b><span>Nápověd</span></div>
         <div class="stat"><b style="font-size:19px">${rank()}</b><span>Pověst</span></div>
       </div>
+      ${Object.values(state.memories).some(m => m.length) ? `<div class="block"><h3>Vzpomínky, které démon nevypil</h3><div class="mems">${STEPS.filter(s => (state.memories[s.id] || []).length).map(s => state.memories[s.id].map(t => `<p>„${esc(t)}“</p>`).join("")).join("")}</div></div>` : ""}
       <div class="block">${e.chestCode ? `<h3>Kód k truhle s odměnou</h3><p class="password">${e.chestCode}</p>` :
         `<h3>Heslo pro hejtmana</h3><p class="password">„${e.password}“</p><p style="color:var(--ink-soft);margin:6px 0 0">${e.passwordNote}</p>`}</div>
     </article>`;
@@ -1498,6 +1575,8 @@ function start(saved) {
   state = load(saved && Object.keys(saved).length ? saved : null); state.fresh = null;
   window.claude?.hot?.snapshot?.(() => state);
   $("#musicLink").href = CONFIG.musicLink;
+  const orgMode = () => { state.demo = isOrg(); $("#orgBar").hidden = !isOrg(); };
+  orgMode(); addEventListener("hashchange", () => { orgMode(); save(); render(); });
   $("#demoToggle").addEventListener("change", e => { state.demo = e.target.checked; save(); render(); });
   $("#resetBtn").addEventListener("click", () => { const d = state.demo, snd = state.sound; state = blank(); state.demo = d; state.sound = snd; MAZE = null; EV.open = null; EV.st = {}; save(); render(); window.scrollTo({ top: 0 }); });
   $("#soundBtn").addEventListener("click", () => setSound(!state.sound));
