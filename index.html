@@ -482,7 +482,7 @@ const CONFIG = {
       hints: ["Domy tu mívají dvě čísla. Menší platí pro ulici, větší je popisné.", "Hledejte druhou cedulku na stejném domě.", "Babčina frekvence je 281."],
       masterCode: "LESNIK38",
       videos: ["babka-1", "babka-2"],   // 1. výzva ke kostkám, 2. prozrazení jedu: vedle stránky leží .mp4, .vtt (titulky) a .jpg (náhled)
-      dice: { beat: 7, maxLosses: 4 },   // beat: kolik hodila babka ve videu na dvou kostkách; po maxLosses prohrách se štěstí obrátí
+      dice: { beat: 7, sureLosses: 4, maxLosses: 8 },   // beat: kolik hodila babka ve videu; prvních sureLosses hodů hráči vždy prohrají, pak rozhoduje náhoda; po maxLosses prohrách vyhrají
       transcripts: [
         ["Krev a popel, kdo to sem leze? Pach elixíru, mutace a zvětralýho piva. No jasně, vědmák! Morovou ránu na tebe, že lezeš za starou bábou, když mi v hlavě drnčí parta opilejch trpaslíků.",
          "Ale já vím, proč jsi tady, mutante. Cejtíš to ve vzduchu, co? Stejně jako ten tvůj medailon na krku. Na naši prokletou ves padla další pohroma. Nějací blázni se tu rozhodli vzít a způsobili tím pořádnej bordel.",
@@ -1256,7 +1256,8 @@ function wireBabka(s, solved) {
     if (v) v.pause();
     for (let i = 0; i < (reduced ? 1 : 9); i++) { box.innerHTML = [r6(), r6()].map(dieSVG).join(""); SFX.play("dice"); await wait(60 + i * 14); }
     let d = [r6(), r6()];
-    if (state.dice.losses >= s.dice.maxLosses) while (d[0] + d[1] <= Math.min(s.dice.beat, 11)) d = [r6(), r6()];
+    if (state.dice.losses < s.dice.sureLosses) while (d[0] + d[1] > s.dice.beat) d = [r6(), r6()];
+    else if (state.dice.losses >= s.dice.maxLosses) while (d[0] + d[1] <= Math.min(s.dice.beat, 11)) d = [r6(), r6()];
     box.classList.remove("roll"); box.innerHTML = d.map(dieSVG).join(""); state.dice.last = d;
     if (d[0] + d[1] > s.dice.beat) {
       state.dice.won = true; save(); SFX.play("seal"); buzz([60, 40, 120]);
